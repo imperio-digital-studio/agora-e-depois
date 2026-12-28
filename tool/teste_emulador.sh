@@ -20,6 +20,8 @@ for i in $(seq 1 12); do
   sleep 10
 done
 adb exec-out screencap -p > tela-inicial-claro.png
+adb logcat -d > logcat-inicial.txt
+grep -iE "flutter|exception|sqlite|drift" logcat-inicial.txt | tail -40 | tee logcat-resumo.txt
 grep -oE '(text|content-desc)="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
 # Traducao pt-BR: nada da marca antiga na tela inicial.
 if grep -qiE 'Daysteps|Morning|Bedtime|After school|Homework' textos-inicial.txt; then
