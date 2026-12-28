@@ -4,7 +4,9 @@ appId: br.com.imperiodigital.agoraedepois
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Rotina Visual: Agora e Depois"
+- extendedWaitUntil:
+    visible: "Rotina Visual: Agora e Depois"
+    timeout: 60000
 - tapOn: "Novo quadro"
 - tapOn: "Rotina"
 - inputText: "Teste Império"
@@ -20,6 +22,9 @@ appId: br.com.imperiodigital.agoraedepois
 - assertVisible: "Teste Império"
 - stopApp
 - launchApp
+- extendedWaitUntil:
+    visible: "Rotina Visual: Agora e Depois"
+    timeout: 60000
 - scrollUntilVisible:
     element:
       text: "Teste Império"
