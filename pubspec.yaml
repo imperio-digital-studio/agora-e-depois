@@ -67,7 +67,7 @@ flutter:
     - assets/symbols/mulberry/
     - assets/symbols/openmoji/
     - assets/branding/logo.svg
-  - assets/icon-1024.png
+    - assets/icon-1024.png
     - assets/fonts/AtkinsonHyperlegible-OFL.txt
 
   fonts:
