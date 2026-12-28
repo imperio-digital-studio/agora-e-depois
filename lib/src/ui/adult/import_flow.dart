@@ -82,7 +82,7 @@ Future<void> _importFile(BuildContext context, WidgetRef ref) async {
   try {
     final file = await FilePicker.pickFile(
       type: FileType.any,
-      dialogTitle: 'Abrir arquivo do Agora e Depois',
+      dialogTitle: 'Abrir arquivo do Rotina Visual: Agora e Depois',
     );
     if (file == null) return;
     final bytes = await file.readAsBytes();
@@ -224,7 +224,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
         Navigator.pop(context, value);
         return;
       }
-      setState(() => _hint = 'Esse código QR não é um quadro do Agora e Depois.');
+      setState(() => _hint = 'Esse código QR não é um quadro do Rotina Visual: Agora e Depois.');
     }
   }
 
@@ -249,7 +249,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
                 child: Text(
                   kIsWeb
                       ? 'A câmera não está disponível. Permita o acesso à câmera no navegador, ou cole o link.'
-                      : 'A câmera não está disponível. Permita o acesso à câmera para o Agora e Depois nas Configurações, ou cole o link.',
+                      : 'A câmera não está disponível. Permita o acesso à câmera para o Rotina Visual: Agora e Depois nas Configurações, ou cole o link.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
