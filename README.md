@@ -1,14 +1,14 @@
-# Agora e Depois — rotina visual grátis para crianças autistas e famílias atípicas
+# Rotina Visual: Agora e Depois — rotina visual grátis para criança autista e famílias atípicas
 
-**Agora e Depois** é o aplicativo gratuito da **Império Digital** 👑 de **rotina visual** para crianças autistas, com TDAH ou que se comunicam melhor por imagens: agenda visual com pictogramas, quadro **primeiro e depois**, **timer visual** em disco que mostra o tempo acabando, botão grande **Pronto**, fotos da própria família nos cartões e trava do adulto — **sem mensalidade, sem propaganda, sem conta e funcionando sem internet**. Os dados e as fotos ficam só no seu aparelho.
+**Rotina Visual: Agora e Depois** é o aplicativo gratuito da **Império Digital** 👑 de **rotina visual** para crianças autistas, com TDAH ou que se comunicam melhor por imagens: agenda visual com pictogramas, quadro **primeiro e depois**, **timer visual** em disco que mostra o tempo acabando, botão grande **Pronto**, fotos da própria família nos cartões e trava do adulto — **sem mensalidade, sem propaganda, sem conta e funcionando sem internet**. Os dados e as fotos ficam só no seu aparelho.
 
-![Ícone do Agora e Depois](assets/icon-1024.png)
+![Ícone do Rotina Visual: Agora e Depois](assets/icon-1024.png)
 
 ## Baixar
 
 - **Android (APK grátis):** [última versão nas Releases](https://github.com/imperio-digital-studio/agora-e-depois/releases)
 - **Loja do app:** https://imperio-digital-studio.github.io/agora-e-depois/
-- **Apoiar o projeto ❤️:** https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas
+- **Apoiar a Império Digital ❤️ (campanha única de todos os apps):** https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 
 ## Para quem é
 
@@ -31,7 +31,7 @@
 
 ## Perguntas frequentes
 
-**É grátis mesmo?** Sim. Sem mensalidade, sem propaganda e sem função trancada. Quem quiser pode apoiar com uma doação de R$ 5, R$ 10 ou R$ 15 na [campanha do app](https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas) — doar nunca trava nenhuma função.
+**É grátis mesmo?** Sim. Sem mensalidade, sem propaganda e sem função trancada. Quem quiser pode apoiar com uma doação de R$ 5, R$ 10 ou R$ 15 na [campanha única da Império Digital](https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos) — doar nunca trava nenhuma função.
 
 **Funciona sem internet?** Sim. A rotina, os pictogramas e as fotos funcionam 100% offline. Internet só se o adulto quiser baixar pictogramas extras ou abrir a página de doação.
 
