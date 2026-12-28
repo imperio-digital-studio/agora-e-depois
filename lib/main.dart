@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,6 +16,8 @@ import 'src/symbols/symbol_catalog.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Acessibilidade sempre ligada: leitores de tela e testes enxergam os textos.
+  SemanticsBinding.instance.ensureSemantics();
   _registerLicenses();
 
   final repository = DaystepsRepository(AppDatabase.open());
