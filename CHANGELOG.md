@@ -9,6 +9,16 @@ is the number after `+` in `pubspec.yaml` and goes up with every release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
+### Changed
+
+- Novo nome com a palavra buscada primeiro: **Rotina Visual: Agora e
+  Depois** (antes só "Agora e Depois"); evidência das buscas em
+  `docs/nome-palavras-buscadas.md`. Slug e applicationId sem mudança.
+- Doação agora é a campanha única da Império Digital, com botão e
+  QR Code na área do adulto (nada na tela da criança).
+
 ## [1.0.1] - 2026-11-19
 
 ### Changed
