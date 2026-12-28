@@ -8,7 +8,8 @@
 - Preço: grátis; doação opcional de R$ 5, R$ 10, R$ 15 ou outro valor
 - Loja: https://imperio-digital-studio.github.io/agora-e-depois/
 - Código: https://github.com/imperio-digital-studio/agora-e-depois
-- Doação (campanha única da Império Digital, botão + QR Code na área do adulto do app): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
+- Doação (campanha única da Império Digital, botão + QR Code na área do adulto e nas Configurações do app; nada de doação na tela da criança): https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos
 - Licença: GPL-3.0 (base original Daysteps, GPL-3.0; pictogramas Mulberry/OpenMoji CC BY-SA 4.0; versão brasileira da Império Digital)
 - Funções: rotina visual com pictogramas, agora e depois, primeiro e depois, timer visual em disco, botão Pronto, trava do adulto, fotos da família, voz em português do aparelho, compartilhar rotina por arquivo/QR, tema claro/escuro/automático
+- Nome: começa com "Rotina Visual", palavra mais buscada do nicho em buscas reais de 28/12/2026 (quadro de rotina, agenda visual, primeiro e depois, pictogramas, grátis, sem internet vão na descrição); nenhuma marca de outro app
 - Não é: diagnóstico, tratamento ou terapia; não tem conta, servidor, propaganda nem rastreador

@@ -2,6 +2,8 @@ import 'package:flutter_localizations/flutter_localizations.dart' as fl;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/models.dart';
+import 'state/providers.dart';
 import 'ui/adult/home_screen.dart';
 import 'ui/adult/import_flow.dart';
 import 'ui/child/child_mode_screen.dart';
@@ -10,7 +12,7 @@ import 'ui/theme.dart';
 /// Route name of the adult home screen.
 const homeRoute = '/home';
 
-class DaystepsApp extends StatelessWidget {
+class DaystepsApp extends ConsumerWidget {
   const DaystepsApp({super.key, this.childBoardId, this.importLink});
 
   /// When set, the app opens straight to this board's child view.
@@ -20,7 +22,10 @@ class DaystepsApp extends StatelessWidget {
   final String? importLink;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final modo = ref.watch(
+      currentSettingsProvider.select((s) => s.themeMode),
+    );
     return MaterialApp(
       title: 'Rotina Visual: Agora e Depois',
       locale: const Locale('pt', 'BR'),
@@ -33,6 +38,11 @@ class DaystepsApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
+      themeMode: switch (modo) {
+        AppThemeMode.claro => ThemeMode.light,
+        AppThemeMode.escuro => ThemeMode.dark,
+        AppThemeMode.automatico => ThemeMode.system,
+      },
       // Ignore the browser's initial URL (it may hold a shared board).
       onGenerateInitialRoutes: (_) => [
         MaterialPageRoute<void>(

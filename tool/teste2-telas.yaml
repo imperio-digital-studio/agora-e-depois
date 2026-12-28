@@ -1,0 +1,22 @@
+# TESTE 2 — Clica nas telas principais (Maestro)
+# Área do adulto: nome novo, doação com QR, Configurações com Tema e Apoiar.
+# Nada de doação pode aparecer na tela da criança (conferido no teste unitário
+# e aqui só navegamos pela área do adulto).
+appId: br.com.imperiodigital.agoraedepois
+---
+- launchApp
+- assertVisible: "Rotina Visual: Agora e Depois"
+- assertVisible: "Apoiar o app ❤️"
+- assertVisible: "Apoiar com doação"
+- tapOn: "Configurações"
+- assertVisible: "Tema"
+- assertVisible: "Automático"
+- assertVisible: "Claro"
+- assertVisible: "Escuro"
+- scrollUntilVisible:
+    element:
+      text: "Apoiar o app ❤️"
+    direction: DOWN
+- assertVisible: "Apoiar o app ❤️"
+- back
+- assertVisible: "Rotina Visual: Agora e Depois"

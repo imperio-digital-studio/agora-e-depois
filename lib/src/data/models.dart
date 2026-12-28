@@ -10,6 +10,9 @@ enum BoardKind {
   firstThen,
 }
 
+/// Tema escolhido pelo adulto nas Configurações.
+enum AppThemeMode { automatico, claro, escuro }
+
 /// Where a stored (non-bundled) picture came from.
 enum PictureSource { photo, arasaac }
 
@@ -203,6 +206,7 @@ class AppSettings {
     this.showTimeLeft = false,
     this.openInChildMode = false,
     this.resetDaily = true,
+    this.themeMode = AppThemeMode.automatico,
     this.activeBoardId,
     this.seeded = false,
   });
@@ -236,6 +240,9 @@ class AppSettings {
   /// Start boards from the first step again each new day.
   final bool resetDaily;
 
+  /// Claro, escuro ou automático (segue o aparelho).
+  final AppThemeMode themeMode;
+
   /// The board shown in the child view.
   final String? activeBoardId;
 
@@ -252,6 +259,7 @@ class AppSettings {
     bool? showTimeLeft,
     bool? openInChildMode,
     bool? resetDaily,
+    AppThemeMode? themeMode,
     String? activeBoardId,
     bool clearActiveBoard = false,
     bool? seeded,
@@ -265,6 +273,7 @@ class AppSettings {
     showTimeLeft: showTimeLeft ?? this.showTimeLeft,
     openInChildMode: openInChildMode ?? this.openInChildMode,
     resetDaily: resetDaily ?? this.resetDaily,
+    themeMode: themeMode ?? this.themeMode,
     activeBoardId: clearActiveBoard
         ? null
         : (activeBoardId ?? this.activeBoardId),
@@ -281,6 +290,7 @@ class AppSettings {
     'showTimeLeft': '$showTimeLeft',
     'openInChildMode': '$openInChildMode',
     'resetDaily': '$resetDaily',
+    'themeMode': themeMode.name,
     'activeBoardId': activeBoardId ?? '',
     'seeded': '$seeded',
   };
@@ -306,6 +316,8 @@ class AppSettings {
       showTimeLeft: b('showTimeLeft', d.showTimeLeft),
       openInChildMode: b('openInChildMode', d.openInChildMode),
       resetDaily: b('resetDaily', d.resetDaily),
+      themeMode:
+          AppThemeMode.values.asNameMap()[map['themeMode']] ?? d.themeMode,
       activeBoardId: (active == null || active.isEmpty) ? null : active,
       seeded: b('seeded', d.seeded),
     );

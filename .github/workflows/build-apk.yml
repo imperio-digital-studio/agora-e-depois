@@ -1,6 +1,7 @@
 name: "Compilar APK (Rotina Visual: Agora e Depois)"
+# Release SÓ depois dos 10 testes verdes (workflow_run + success) e com
+# espaçamento de pelo menos 90 min desde a última release (slot 4, 28/12/2026).
 on:
-  workflow_dispatch:
   workflow_run:
     workflows: ["Teste no emulador (Rotina Visual: Agora e Depois)"]
     types: [completed]
@@ -12,7 +13,7 @@ permissions:
   contents: write
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -45,11 +46,27 @@ jobs:
             build/app/outputs/flutter-apk/app-release.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.1.0
+      - name: Publicar Release (versão do pubspec, respeitando espaçamento)
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk agora-e-depois-v1.1.0.apk
-          gh release view v1.1.0 >/dev/null 2>&1 || gh release create v1.1.0 --title "Rotina Visual: Agora e Depois v1.1.0" --notes "Rotina visual grátis para crianças autistas e famílias atípicas, da Império Digital. Agenda visual agora e depois, primeiro e depois, timer visual e pictogramas — sem mensalidade, sem propaganda, sem conta, funciona sem internet. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
-          gh release upload v1.1.0 agora-e-depois-v1.1.0.apk --clobber
+          VERSAO=$(grep -E '^version:' pubspec.yaml | sed -E 's/version: *([0-9.]+).*/\1/')
+          TAG="v$VERSAO"
+          echo "versão: $TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG já existe; nada a publicar." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ULTIMA=$(gh api "repos/${{ github.repository }}/releases?per_page=1" --jq '.[0].published_at // empty')
+          if [ -n "$ULTIMA" ]; then
+            IDADE=$(( $(date -u +%s) - $(date -u -d "$ULTIMA" +%s) ))
+            echo "última release há ${IDADE}s (mínimo 5400s)"
+            if [ "$IDADE" -lt 5400 ]; then
+              echo "⏳ Pronto e testado, aguardando espaçamento de 90 min desde a última release ($ULTIMA). Rode o workflow de teste de novo depois do prazo para publicar $TAG." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          cp build/app/outputs/flutter-apk/app-release.apk "agora-e-depois-$TAG.apk"
+          gh release create "$TAG" --title "Rotina Visual: Agora e Depois $TAG" --notes "Rotina visual grátis para crianças autistas e famílias atípicas, da Império Digital. Agenda visual agora e depois, primeiro e depois, timer visual e pictogramas — sem mensalidade, sem propaganda, sem conta, funciona sem internet. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
+          gh release upload "$TAG" "agora-e-depois-$TAG.apk" --clobber

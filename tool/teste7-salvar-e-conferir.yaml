@@ -1,0 +1,25 @@
+# TESTE 7 — Salvar, fechar e conferir o dado (Maestro)
+# Cria uma rotina nova, fecha o app de verdade, reabre e ela continua lá.
+appId: br.com.imperiodigital.agoraedepois
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Rotina Visual: Agora e Depois"
+- tapOn: "Novo quadro"
+- tapOn: "Rotina"
+- inputText: "Teste Império"
+- tapOn: "Criar"
+- assertVisible: "Teste Império"
+- back
+- scrollUntilVisible:
+    element:
+      text: "Teste Império"
+    direction: DOWN
+- assertVisible: "Teste Império"
+- stopApp
+- launchApp
+- scrollUntilVisible:
+    element:
+      text: "Teste Império"
+    direction: DOWN
+- assertVisible: "Teste Império"

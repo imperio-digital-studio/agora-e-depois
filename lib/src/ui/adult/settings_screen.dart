@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/models.dart';
 import '../../state/providers.dart';
+import '../widgets/qr_code_view.dart';
 import '../widgets/visual_timer.dart';
 import 'about_screen.dart';
 import 'import_flow.dart';
@@ -28,6 +29,26 @@ class SettingsScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
+              const _Header('Tema'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final (modo, rotulo) in const [
+                      (AppThemeMode.automatico, 'Automático'),
+                      (AppThemeMode.claro, 'Claro'),
+                      (AppThemeMode.escuro, 'Escuro'),
+                    ])
+                      ChoiceChip(
+                        label: Text(rotulo),
+                        selected: s.themeMode == modo,
+                        onSelected: (_) =>
+                            update((x) => x.copyWith(themeMode: modo)),
+                      ),
+                  ],
+                ),
+              ),
               const _Header('Tela da criança'),
               SwitchListTile(
                 secondary: const Icon(Icons.record_voice_over_outlined),
@@ -204,6 +225,27 @@ class SettingsScreen extends ConsumerWidget {
                 onTap: () => launchUrl(
                   Uri.parse('https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos'),
                   mode: LaunchMode.externalApplication,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Row(
+                  children: [
+                    QrCodeView(
+                      data:
+                          'https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos',
+                      size: 112,
+                    ),
+                    const SizedBox(width: 16),
+                    const Expanded(
+                      child: Text(
+                        'Aponte a câmera de outro celular para este '
+                        'código QR e doe R\$ 5, R\$ 10, R\$ 15 ou '
+                        'outro valor. Doar nunca trava nenhuma função, '
+                        'e nada de doação aparece na tela da criança.',
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const _Header('Sobre'),

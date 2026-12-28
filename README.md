@@ -27,7 +27,8 @@
 - **Trava do adulto:** a criança não sai da rotina sem a conta de somar do adulto
 - **Voz em português:** toca no cartão e o aparelho fala a palavra (voz do próprio aparelho)
 - **Compartilhar rotina:** envie a rotina por arquivo ou QR para a escola, a terapia ou outro aparelho da família
-- **Tema claro, escuro e automático**, textos em português do Brasil, sem anúncio e sem rastreador
+- **Tema claro, escuro e automático** (escolha nas Configurações), textos em português do Brasil, sem anúncio e sem rastreador
+- **Doação só na área do adulto**: botão + QR Code da campanha única na tela inicial do adulto e nas Configurações — nada de doação na tela da criança
 
 ## Perguntas frequentes
 
@@ -38,6 +39,10 @@
 **Meus dados vão para onde?** Para lugar nenhum: ficam só no seu aparelho. Não tem conta nem servidor.
 
 **É tratamento ou terapia?** Não. É uma ferramenta de apoio à rotina da família; não faz diagnóstico, não é tratamento e não substitui o acompanhamento profissional.
+
+## Por que esse nome (palavras buscadas)
+
+Pesquisa de buscas reais em 28/12/2026 (sem inventar volume): quem procura esse tipo de app busca **"rotina visual"**, "quadro de rotina", "agenda visual", "primeiro e depois", "pictogramas", "autismo/TEA", "grátis" e "sem internet" — são as palavras dos títulos e descrições dos apps do nicho (ex.: "Rotina Visual e CAA", "Autismo e Rotina") e dos guias de rotina visual para autismo. Por isso o nome começa com a palavra mais buscada, **Rotina Visual**, seguida do nome próprio **Agora e Depois**; as demais palavras buscadas estão no subtítulo da loja, nesta descrição e no `llms.txt`. Nenhuma marca de outro app foi usada e não há promessa terapêutica: é apoio à rotina, não tratamento.
 
 ## Código aberto e créditos
 
