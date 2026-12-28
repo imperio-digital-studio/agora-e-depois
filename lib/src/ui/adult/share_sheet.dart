@@ -108,7 +108,7 @@ Future<void> shareBoardsAsFile(
           XFile.fromData(bytes, mimeType: BoardCodec.mimeType, name: fileName),
         ],
         fileNameOverrides: [fileName],
-        subject: 'Agora e Depois: $name',
+        subject: 'Rotina Visual: Agora e Depois: $name',
         downloadFallbackEnabled: true,
       ),
     );
@@ -165,7 +165,7 @@ Future<void> showQrDialog(BuildContext context, Board board) {
                     QrCodeView(data: link, size: 280),
                     const SizedBox(height: 12),
                     Text(
-                      'No Agora e Depois do outro aparelho, toque em Importar → Escanear código QR. '
+                      'No Rotina Visual: Agora e Depois do outro aparelho, toque em Importar → Escanear código QR. '
                       'Ou escaneie com qualquer câmera para abrir no aplicativo da internet.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium,
