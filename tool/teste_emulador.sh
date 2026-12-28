@@ -12,9 +12,14 @@ test -s pid.txt || exit 13
 adb shell dumpsys activity activities > activities.txt
 grep -m2 -E "topResumedActivity|mResumedActivity" activities.txt | tee resumed.txt
 grep -q "$PKG" resumed.txt || exit 14
+# Espera a primeira tela de verdade (emulador lento na primeira abertura).
+for i in $(seq 1 12); do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+  adb pull /sdcard/ui.xml ui-inicial.xml >/dev/null 2>&1
+  grep -qi 'Apoiar o app' ui-inicial.xml && break
+  sleep 10
+done
 adb exec-out screencap -p > tela-inicial-claro.png
-adb shell uiautomator dump /sdcard/ui.xml
-adb pull /sdcard/ui.xml ui-inicial.xml
 grep -oE '(text|content-desc)="[^"]*"' ui-inicial.xml | sort -u | tee textos-inicial.txt
 # Traducao pt-BR: nada da marca antiga na tela inicial.
 if grep -qiE 'Daysteps|Morning|Bedtime|After school|Homework' textos-inicial.txt; then
