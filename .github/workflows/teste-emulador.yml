@@ -78,5 +78,7 @@ jobs:
             tela-inicial-claro.png
             tela-inicial-escuro.png
             crash.txt
+            logcat-inicial.txt
+            logcat-resumo.txt
             resultado.txt
           if-no-files-found: ignore
