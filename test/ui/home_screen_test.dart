@@ -12,6 +12,10 @@ void main() {
       (_) => const HomeScreen(),
       setup: (repo) => seedExampleBoards(repo, symbolExists: (_) => true),
     );
+    expect(find.text('Apoiar o app ❤️'), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Apoiar com doação'),
+        findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Manhã'), 200);
     expect(find.text('Manhã'), findsOneWidget);
     expect(find.text('Hora de dormir'), findsOneWidget);
     expect(find.text('Lição de casa, depois tablet'), findsOneWidget);
