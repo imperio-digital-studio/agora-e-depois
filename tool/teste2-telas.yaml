@@ -17,6 +17,8 @@ appId: br.com.imperiodigital.agoraedepois
     element:
       text: "Apoiar o app.*"
     direction: DOWN
+  visibilityPercentage: 50
+  timeout: 30000
 - assertVisible: "Apoiar o app.*"
 - back
 - assertVisible: "Rotina Visual: Agora e Depois"
