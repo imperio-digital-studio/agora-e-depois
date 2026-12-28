@@ -142,15 +142,15 @@ abstract final class BoardCodec {
     try {
       json = jsonDecode(utf8.decode(bytes));
     } on FormatException {
-      throw const BoardFormatException('Isso não é um arquivo do Agora e Depois.');
+      throw const BoardFormatException('Isso não é um arquivo do Rotina Visual: Agora e Depois.');
     }
     if (json is! Map<String, dynamic> || json['format'] != formatId) {
-      throw const BoardFormatException('Isso não é um arquivo do Agora e Depois.');
+      throw const BoardFormatException('Isso não é um arquivo do Rotina Visual: Agora e Depois.');
     }
     final version = json['version'];
     if (version is! int || version > formatVersion) {
       throw const BoardFormatException(
-        'Este arquivo foi feito por uma versão mais nova do Agora e Depois. Atualize o aplicativo, por favor.',
+        'Este arquivo foi feito por uma versão mais nova do Rotina Visual: Agora e Depois. Atualize o aplicativo, por favor.',
       );
     }
     final boardsJson = json['boards'];
@@ -243,7 +243,7 @@ abstract final class BoardCodec {
   static SharedBoard decodeQr(String text) {
     final payload = _extractPayload(text);
     if (payload == null) {
-      throw const BoardFormatException('Isso não é um código do Agora e Depois.');
+      throw const BoardFormatException('Isso não é um código do Rotina Visual: Agora e Depois.');
     }
     final Object? json;
     try {
