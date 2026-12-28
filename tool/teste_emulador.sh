@@ -30,7 +30,9 @@ if grep -qiE 'Daysteps|Morning|Bedtime|After school|Homework' textos-inicial.txt
 fi
 # Area de doacao visivel na tela inicial (cartao Apoiar o app).
 grep -qi 'Apoiar o app' textos-inicial.txt || { echo "SEM AREA DE DOACAO NA INICIAL" | tee doacao.txt; exit 18; }
-echo "pt-BR e doacao conferidos" | tee traducao.txt
+grep -qi 'Rotina Visual' textos-inicial.txt || { echo "SEM NOME NOVO NA INICIAL" | tee nome.txt; exit 19; }
+grep -qi 'Código QR' textos-inicial.txt || { echo "SEM QR DE DOACAO NA INICIAL" | tee doacao-qr.txt; exit 20; }
+echo "pt-BR, nome novo e doacao com QR conferidos" | tee traducao.txt
 adb logcat -d > logcat.txt
 grep -iE "FATAL EXCEPTION" logcat.txt > crash.txt || true
 test ! -s crash.txt || exit 15
