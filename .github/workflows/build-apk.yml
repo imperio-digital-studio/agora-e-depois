@@ -1,8 +1,8 @@
-name: Compilar APK (Agora e Depois)
+name: Compilar APK (Rotina Visual: Agora e Depois)
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Teste no emulador (Agora e Depois)"]
+    workflows: ["Teste no emulador (Rotina Visual: Agora e Depois)"]
     types: [completed]
     branches: [main]
 concurrency:
@@ -45,11 +45,11 @@ jobs:
             build/app/outputs/flutter-apk/app-release.apk
             build.log
           if-no-files-found: ignore
-      - name: Publicar APK na Release v1.0.0
+      - name: Publicar APK na Release v1.1.0
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk agora-e-depois-v1.0.0.apk
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Agora e Depois v1.0.0" --notes "Rotina visual grátis para crianças autistas e famílias atípicas, da Império Digital. Agenda visual agora e depois, primeiro e depois, timer visual e pictogramas — sem mensalidade, sem propaganda, sem conta, funciona sem internet. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas"
-          gh release upload v1.0.0 agora-e-depois-v1.0.0.apk --clobber
+          cp build/app/outputs/flutter-apk/app-release.apk agora-e-depois-v1.1.0.apk
+          gh release view v1.1.0 >/dev/null 2>&1 || gh release create v1.1.0 --title "Rotina Visual: Agora e Depois v1.1.0" --notes "Rotina visual grátis para crianças autistas e famílias atípicas, da Império Digital. Agenda visual agora e depois, primeiro e depois, timer visual e pictogramas — sem mensalidade, sem propaganda, sem conta, funciona sem internet. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos"
+          gh release upload v1.1.0 agora-e-depois-v1.1.0.apk --clobber
