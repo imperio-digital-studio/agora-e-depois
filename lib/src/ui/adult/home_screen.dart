@@ -144,7 +144,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     trailing: const Icon(Icons.open_in_new_rounded),
                     onTap: () => launchUrl(
-                      Uri.parse('$DOA'),
+                      Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
                       mode: LaunchMode.externalApplication,
                     ),
                   ),
