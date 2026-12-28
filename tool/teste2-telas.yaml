@@ -12,7 +12,6 @@ appId: br.com.imperiodigital.agoraedepois
 - assertVisible: "Automático"
 - assertVisible: "Claro"
 - assertVisible: "Escuro"
-- scroll
-- assertVisible: "Apoiar o app.*"
+- assertVisible: "Apoiar"
 - back
 - assertVisible: "Rotina Visual: Agora e Depois"
