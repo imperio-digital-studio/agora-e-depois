@@ -1,4 +1,4 @@
-name: Teste no emulador (Rotina Visual: Agora e Depois)
+name: "Teste no emulador (Rotina Visual: Agora e Depois)"
 
 on:
   workflow_dispatch:
