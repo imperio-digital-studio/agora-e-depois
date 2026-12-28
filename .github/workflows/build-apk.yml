@@ -1,4 +1,4 @@
-name: Compilar APK (Rotina Visual: Agora e Depois)
+name: "Compilar APK (Rotina Visual: Agora e Depois)"
 on:
   workflow_dispatch:
   workflow_run:
