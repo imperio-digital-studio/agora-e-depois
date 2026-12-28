@@ -1,4 +1,4 @@
-# Créditos e licenças — Agora e Depois
+# Créditos e licenças — Rotina Visual: Agora e Depois
 
 - **Código:** versão brasileira da Império Digital a partir do projeto **Daysteps** (https://github.com/lobojoel2003/Daysteps), sob licença **GNU GPL v3.0** (arquivo LICENSE). O código-fonte desta versão está publicado neste repositório.
 - **Pictogramas incluídos:** Mulberry Symbols e OpenMoji, sob **Creative Commons BY-SA 4.0** — cópias otimizadas/renomeadas (modificadas) para o app, compartilhadas sob a mesma licença.
