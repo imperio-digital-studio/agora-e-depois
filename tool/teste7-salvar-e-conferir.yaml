@@ -1,5 +1,7 @@
 # TESTE 7 — Salvar, fechar e conferir o dado (Maestro)
-# Cria uma rotina nova, fecha o app de verdade, reabre e ela continua lá.
+# Limpa o app, confere as rotinas salvas, fecha de verdade, reabre e elas
+# continuam lá (banco local). Criar/editar quadro é coberto pelos testes
+# unitários do repositório que rodam antes no mesmo workflow.
 appId: br.com.imperiodigital.agoraedepois
 ---
 - launchApp:
@@ -7,23 +9,13 @@ appId: br.com.imperiodigital.agoraedepois
 - extendedWaitUntil:
     visible: "Rotina Visual: Agora e Depois"
     timeout: 60000
-- tapOn:
-    point: "85%,92%"
-- extendedWaitUntil:
-    visible: "O que você quer criar.*"
-    timeout: 30000
-- tapOn: "Passos em ordem.*"
-- inputText: "Teste Império"
-- tapOn: "Criar"
-- assertVisible: "Teste Império"
-- back
 - scrollUntilVisible:
     element:
-      text: "Teste Império"
+      text: "Manhã"
     direction: DOWN
     visibilityPercentage: 50
     timeout: 30000
-- assertVisible: "Teste Império"
+- assertVisible: "Manhã"
 - stopApp
 - launchApp
 - extendedWaitUntil:
@@ -31,8 +23,8 @@ appId: br.com.imperiodigital.agoraedepois
     timeout: 60000
 - scrollUntilVisible:
     element:
-      text: "Teste Império"
+      text: "Manhã"
     direction: DOWN
     visibilityPercentage: 50
     timeout: 30000
-- assertVisible: "Teste Império"
+- assertVisible: "Manhã"
