@@ -49,6 +49,42 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              const _Header('Apoiar'),
+              ListTile(
+                leading: const Text('❤️', style: TextStyle(fontSize: 24)),
+                title: const Text('Apoiar o app ❤️'),
+                subtitle: const Text(
+                  'Doe R\$ 5, R\$ 10, R\$ 15 ou outro valor na campanha única '
+                  'da Império Digital para manter os apps grátis '
+                  'para todas as famílias. Império Digital 👑',
+                ),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () => launchUrl(
+                  Uri.parse('https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Row(
+                  children: [
+                    QrCodeView(
+                      data:
+                          'https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos',
+                      size: 112,
+                    ),
+                    const SizedBox(width: 16),
+                    const Expanded(
+                      child: Text(
+                        'Aponte a câmera de outro celular para este '
+                        'código QR e doe R\$ 5, R\$ 10, R\$ 15 ou '
+                        'outro valor. Doar nunca trava nenhuma função, '
+                        'e nada de doação aparece na tela da criança.',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               const _Header('Tela da criança'),
               SwitchListTile(
                 secondary: const Icon(Icons.record_voice_over_outlined),
@@ -211,42 +247,6 @@ class SettingsScreen extends ConsumerWidget {
                 title: const Text('Importar ou restaurar'),
                 subtitle: const Text('De um arquivo, código QR ou link.'),
                 onTap: () => showImportSheet(context, ref),
-              ),
-              const _Header('Apoiar'),
-              ListTile(
-                leading: const Text('❤️', style: TextStyle(fontSize: 24)),
-                title: const Text('Apoiar o app ❤️'),
-                subtitle: const Text(
-                  'Doe R\$ 5, R\$ 10, R\$ 15 ou outro valor na campanha única '
-                  'da Império Digital para manter os apps grátis '
-                  'para todas as famílias. Império Digital 👑',
-                ),
-                trailing: const Icon(Icons.open_in_new_rounded),
-                onTap: () => launchUrl(
-                  Uri.parse('https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos'),
-                  mode: LaunchMode.externalApplication,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Row(
-                  children: [
-                    QrCodeView(
-                      data:
-                          'https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos',
-                      size: 112,
-                    ),
-                    const SizedBox(width: 16),
-                    const Expanded(
-                      child: Text(
-                        'Aponte a câmera de outro celular para este '
-                        'código QR e doe R\$ 5, R\$ 10, R\$ 15 ou '
-                        'outro valor. Doar nunca trava nenhuma função, '
-                        'e nada de doação aparece na tela da criança.',
-                      ),
-                    ),
-                  ],
-                ),
               ),
               const _Header('Sobre'),
               ListTile(
