@@ -16,7 +16,7 @@ void main() {
     expect(find.text('Hora de dormir'), findsOneWidget);
     expect(find.text('Lição de casa, depois tablet'), findsOneWidget);
     expect(find.text('9 passos'), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, 'Show'), findsNWidgets(4));
+    expect(find.widgetWithText(FilledButton, 'Mostrar'), findsNWidgets(4));
 
     await tester.scrollUntilVisible(find.text('Temporizador visual'), 200);
     expect(find.text('5 min'), findsOneWidget);
