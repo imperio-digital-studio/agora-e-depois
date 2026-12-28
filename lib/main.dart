@@ -72,14 +72,14 @@ void _registerLicenses() {
       ['Mulberry Symbols'],
       'Os Mulberry Symbols, de Steve Lee, são licenciados sob a Creative Commons '
       'Attribution-ShareAlike 4.0. Veja https://mulberrysymbols.org para detalhes.\n\n'
-      'As cópias incluídas no Agora e Depois foram otimizadas e renomeadas (modificadas) e '
+      'As cópias incluídas no Rotina Visual: Agora e Depois foram otimizadas e renomeadas (modificadas) e '
       'são compartilhadas sob a mesma licença: https://creativecommons.org/licenses/by-sa/4.0/',
     );
     yield const LicenseEntryWithLineBreaks(
       ['OpenMoji'],
       'Todos os emojis foram desenhados pelo OpenMoji, o projeto de emojis e ícones de código aberto. '
       'Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n\n'
-      'As cópias incluídas no Agora e Depois foram otimizadas e renomeadas (modificadas) e '
+      'As cópias incluídas no Rotina Visual: Agora e Depois foram otimizadas e renomeadas (modificadas) e '
       'são compartilhadas sob a mesma licença.',
     );
     yield const LicenseEntryWithLineBreaks(
@@ -87,7 +87,7 @@ void _registerLicenses() {
       'Autor dos pictogramas: Sergio Palao. Origem: ARASAAC (https://arasaac.org). '
       'Licença: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). '
       'Proprietário: Governo de Aragão (Espanha).\n\n'
-      'Os pictogramas do ARASAAC não vêm incluídos no Agora e Depois. Eles são baixados apenas '
+      'Os pictogramas do ARASAAC não vêm incluídos no Rotina Visual: Agora e Depois. Eles são baixados apenas '
       'quando um adulto escolhe, e não podem ser usados comercialmente.',
     );
     final ofl = await rootBundle.loadString(
