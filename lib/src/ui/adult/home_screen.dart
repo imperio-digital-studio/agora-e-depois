@@ -102,6 +102,27 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+              sliver: SliverToBoxAdapter(
+                child: Card(
+                  child: ListTile(
+                    leading: const Text('❤️', style: TextStyle(fontSize: 28)),
+                    title: const Text('Apoiar o app ❤️'),
+                    subtitle: const Text(
+                      'Grátis para todas as famílias, sem mensalidade. '
+                      'Se ajudar a sua, doe R\$ 5, R\$ 10 ou R\$ 15 — '
+                      'doar nunca trava nenhuma função. Império Digital 👑',
+                    ),
+                    trailing: const Icon(Icons.open_in_new_rounded),
+                    onTap: () => launchUrl(
+                      Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  ),
+                ),
+              ),
+            ),
             if (list.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -127,29 +148,8 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             const SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, 28, 20, 16),
+              padding: EdgeInsets.fromLTRB(20, 28, 20, 112),
               sliver: SliverToBoxAdapter(child: QuickTimerPanel()),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 112),
-              sliver: SliverToBoxAdapter(
-                child: Card(
-                  child: ListTile(
-                    leading: const Text('❤️', style: TextStyle(fontSize: 28)),
-                    title: const Text('Apoiar o app ❤️'),
-                    subtitle: const Text(
-                      'Grátis para todas as famílias, sem mensalidade. '
-                      'Se ajudar a sua, doe R\$ 5, R\$ 10 ou R\$ 15 — '
-                      'doar nunca trava nenhuma função. Império Digital 👑',
-                    ),
-                    trailing: const Icon(Icons.open_in_new_rounded),
-                    onTap: () => launchUrl(
-                      Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
-                      mode: LaunchMode.externalApplication,
-                    ),
-                  ),
-                ),
-              ),
             ),
           ],
         ),
