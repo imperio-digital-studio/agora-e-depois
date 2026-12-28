@@ -8,6 +8,9 @@ appId: br.com.imperiodigital.agoraedepois
     visible: "Rotina Visual: Agora e Depois"
     timeout: 60000
 - tapOn: "Novo quadro"
+- extendedWaitUntil:
+    visible: "O que você quer criar.*"
+    timeout: 30000
 - tapOn: "Passos em ordem.*"
 - inputText: "Teste Império"
 - tapOn: "Criar"
