@@ -7,7 +7,7 @@ import '../../services/arasaac.dart';
 import '../../state/providers.dart';
 import '../widgets/brand_mark.dart';
 
-const sourceCodeUrl = 'https://github.com/lobojoel2003/Daysteps';
+const sourceCodeUrl = 'https://github.com/imperio-digital-studio/agora-e-depois';
 
 final packageInfoProvider = FutureProvider<PackageInfo>(
   (ref) => PackageInfo.fromPlatform(),
@@ -23,10 +23,10 @@ class AboutScreen extends ConsumerWidget {
     final catalog = ref.watch(symbolCatalogProvider);
     final version = info == null
         ? ''
-        : 'Version ${info.version} (build ${info.buildNumber})';
+        : 'Versão ${info.version} (compilação ${info.buildNumber})';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('About')),
+      appBar: AppBar(title: const Text('Sobre')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
@@ -38,7 +38,7 @@ class AboutScreen extends ConsumerWidget {
               const SizedBox(height: 12),
               Center(
                 child: Text(
-                  'Daysteps',
+                  'Agora e Depois',
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -47,34 +47,34 @@ class AboutScreen extends ConsumerWidget {
               Center(child: Text(version, style: theme.textTheme.bodyMedium)),
               const SizedBox(height: 16),
               Text(
-                'Picture schedules, first–then boards and visual timers. Free and open source, '
-                'for Android and the web.',
+                'Quadros de rotina com figuras, quadros primeiro–depois e temporizadores visuais. Grátis e de código aberto, '
+                'para Android e para a internet. Feito pela Império Digital, com base no Daysteps (código aberto, GPL-3.0).',
                 style: theme.textTheme.bodyLarge,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
               const _Section(
                 icon: Icons.lock_outline_rounded,
-                title: 'Privacy',
+                title: 'Privacidade',
                 body:
-                    'No account, no ads, no tracking. Your boards and photos are stored only on this '
-                    'device. The internet is used only if you choose to search ARASAAC pictograms or '
-                    'open a shared link.',
+                    'Sem conta, sem anúncios, sem rastreamento. Seus quadros e fotos ficam guardados só neste '
+                    'aparelho. A internet só é usada se você escolher buscar pictogramas no ARASAAC ou '
+                    'abrir um link compartilhado.',
               ),
               _Section(
                 icon: Icons.emoji_symbols_rounded,
-                title: 'Pictures',
+                title: 'Figuras',
                 body: [
                   for (final set in catalog.sets.values)
-                    '${set.name} by ${set.author}, licensed ${set.license}.',
-                  'The bundled files were optimised for the app (modified) and are shared under the same licence.',
-                  'Optional ARASAAC pictograms: ${ArasaacClient.attribution}',
+                    '${set.name}, de ${set.author}, licença ${set.license}.',
+                  'Os arquivos incluídos foram otimizados para o aplicativo (modificados) e são compartilhados sob a mesma licença.',
+                  'Pictogramas opcionais do ARASAAC: ${ArasaacClient.attribution}',
                 ].join('\n\n'),
               ),
               const _Section(
                 icon: Icons.font_download_outlined,
-                title: 'Font',
-                body: 'Atkinson Hyperlegible by the Braille Institute of America, SIL Open Font License 1.1.',
+                title: 'Fonte',
+                body: 'Atkinson Hyperlegible, do Braille Institute of America, SIL Open Font License 1.1.',
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -95,21 +95,21 @@ class AboutScreen extends ConsumerWidget {
                   OutlinedButton.icon(
                     onPressed: () => launchUrl(Uri.parse(sourceCodeUrl)),
                     icon: const Icon(Icons.code_rounded),
-                    label: const Text('Source code'),
+                    label: const Text('Código-fonte'),
                   ),
                   FilledButton.tonal(
                     onPressed: () => showLicensePage(
                       context: context,
-                      applicationName: 'Daysteps',
+                      applicationName: 'Agora e Depois',
                       applicationVersion: info?.version,
                       applicationIcon: const Padding(
                         padding: EdgeInsets.all(12),
                         child: BrandMark(size: 64),
                       ),
                       applicationLegalese:
-                          '© Daysteps contributors. GNU GPL v3.0.',
+                          '© Império Digital e contribuidores do Daysteps (base original). GNU GPL v3.0.',
                     ),
-                    child: const Text('All licences'),
+                    child: const Text('Todas as licenças'),
                   ),
                 ],
               ),

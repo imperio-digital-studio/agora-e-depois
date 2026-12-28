@@ -60,11 +60,18 @@ class SymbolInfo {
     required this.label,
     required this.category,
     this.keywords = const [],
-  }) : _haystack = [
-         label,
-         ...keywords,
-         id.split('/').last.replaceAll('_', ' '),
-       ].join(' ').toLowerCase();
+  }) : _haystack = fold(
+         [label, ...keywords, id.split('/').last.replaceAll('_', ' ')].join(' '),
+       );
+
+  static String fold(String s) => s
+      .toLowerCase()
+      .replaceAll(RegExp(r'[àáâãä]'), 'a')
+      .replaceAll(RegExp(r'[èéêë]'), 'e')
+      .replaceAll(RegExp(r'[ìíîï]'), 'i')
+      .replaceAll(RegExp(r'[òóôõö]'), 'o')
+      .replaceAll(RegExp(r'[ùúûü]'), 'u')
+      .replaceAll('ç', 'c');
 
   final String id;
   final String set;
@@ -142,8 +149,7 @@ class SymbolCatalog {
   /// Finds symbols whose label or keywords match every word of [query],
   /// optionally limited to one [category]. Label matches rank first.
   List<SymbolInfo> search(String query, {String? category}) {
-    final words = query
-        .toLowerCase()
+    final words = SymbolInfo.fold(query)
         .split(RegExp(r'\s+'))
         .where((w) => w.isNotEmpty)
         .toList();
@@ -156,8 +162,8 @@ class SymbolCatalog {
         .where((s) => words.every((w) => s._haystack.contains(w)))
         .toList();
     int rank(SymbolInfo s) {
-      final label = s.label.toLowerCase();
-      if (label == query.toLowerCase().trim()) return 0;
+      final label = SymbolInfo.fold(s.label);
+      if (label == SymbolInfo.fold(query.trim())) return 0;
       if (label.startsWith(words.first)) return 1;
       if (label.contains(words.first)) return 2;
       return 3;

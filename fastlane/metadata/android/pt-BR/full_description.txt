@@ -1,0 +1,9 @@
+Agora e Depois é o aplicativo gratuito da Império Digital de rotina visual para crianças autistas, com TDAH ou que se comunicam melhor por imagens.
+
+Agenda visual agora e depois com um cartão grande por vez, quadro primeiro e depois, timer visual em disco que mostra o tempo acabando, botão Pronto grande, pictogramas prontos, fotos da própria família, trava do adulto e voz em português do aparelho.
+
+Sem mensalidade, sem propaganda, sem conta e funcionando sem internet. Os dados e as fotos ficam só no seu aparelho. Doação voluntária mantém o projeto; doar nunca trava nenhuma função.
+
+Ferramenta de apoio à rotina da família: não faz diagnóstico, não é tratamento e não substitui o acompanhamento profissional.
+
+Código aberto GPL-3.0, a partir do projeto Daysteps. Pictogramas Mulberry e OpenMoji (CC BY-SA 4.0).

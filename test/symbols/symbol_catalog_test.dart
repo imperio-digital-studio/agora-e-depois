@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:daysteps/src/data/seed.dart';
-import 'package:daysteps/src/symbols/symbol_catalog.dart';
+import 'package:agora_e_depois/src/data/seed.dart';
+import 'package:agora_e_depois/src/symbols/symbol_catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
@@ -63,9 +63,9 @@ void main() {
   });
 
   test('search ranks label matches first and filters by category', () {
-    final teeth = catalog.search('teeth');
+    final teeth = catalog.search('dentes');
     expect(teeth, isNotEmpty);
-    expect(teeth.first.label.toLowerCase(), contains('teeth'));
+    expect(teeth.first.label.toLowerCase(), contains('dentes'));
 
     final all = catalog.search('');
     expect(all.length, catalog.symbols.length);

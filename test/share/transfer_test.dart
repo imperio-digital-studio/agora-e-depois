@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:daysteps/src/data/models.dart';
-import 'package:daysteps/src/share/board_codec.dart';
-import 'package:daysteps/src/share/transfer.dart';
+import 'package:agora_e_depois/src/data/models.dart';
+import 'package:agora_e_depois/src/share/board_codec.dart';
+import 'package:agora_e_depois/src/share/transfer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';

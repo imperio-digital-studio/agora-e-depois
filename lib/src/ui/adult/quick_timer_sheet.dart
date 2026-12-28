@@ -43,14 +43,14 @@ class QuickTimerPanel extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Visual timer',
+                    'Temporizador visual',
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'A coloured disc that shrinks as time passes. Tap a time to start.',
+                    'Um disco colorido que encolhe com o tempo. Toque em um tempo para começar.',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -70,7 +70,7 @@ class QuickTimerPanel extends ConsumerWidget {
                         ),
                       ActionChip(
                         avatar: const Icon(Icons.tune_rounded, size: 18),
-                        label: const Text('More…'),
+                        label: const Text('Mais…'),
                         onPressed: () async {
                           final config =
                               await showModalBottomSheet<_TimerConfig>(
@@ -127,10 +127,10 @@ class _CustomTimerSheetState extends ConsumerState<_CustomTimerSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Visual timer', style: theme.textTheme.titleLarge),
+            Text('Temporizador visual', style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(
-              '$minutes ${minutes == 1 ? 'minute' : 'minutes'}',
+              '$minutes ${minutes == 1 ? 'minuto' : 'minutos'}',
               style: theme.textTheme.headlineMedium,
             ),
             Slider(
@@ -154,13 +154,13 @@ class _CustomTimerSheetState extends ConsumerState<_CustomTimerSheet> {
                       ),
               ),
               title: Text(
-                _picture == null ? 'Add a picture (optional)' : _picture!.label,
+                _picture == null ? 'Adicionar uma figura (opcional)' : _picture!.label,
               ),
-              subtitle: const Text('Shown in the middle of the timer'),
+              subtitle: const Text('Aparece no meio do temporizador'),
               trailing: _picture == null
                   ? null
                   : IconButton(
-                      tooltip: 'Remove picture',
+                      tooltip: 'Remover figura',
                       icon: const Icon(Icons.close_rounded),
                       onPressed: () => setState(() => _picture = null),
                     ),
@@ -176,7 +176,7 @@ class _CustomTimerSheetState extends ConsumerState<_CustomTimerSheet> {
                 _TimerConfig(Duration(minutes: minutes), _picture),
               ),
               icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('Start timer'),
+              label: const Text('Iniciar temporizador'),
             ),
           ],
         ),

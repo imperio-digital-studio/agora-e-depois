@@ -15,7 +15,7 @@ class BrandMark extends StatelessWidget {
       asset,
       width: size,
       height: size,
-      semanticsLabel: 'Daysteps',
+      semanticsLabel: 'Agora e Depois',
     );
   }
 }

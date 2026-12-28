@@ -68,7 +68,7 @@ Future<bool> confirm(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
@@ -90,7 +90,7 @@ Future<String?> promptText(
   required String title,
   String initial = '',
   String hint = '',
-  String action = 'Save',
+  String action = 'Salvar',
 }) {
   return showDialog<String>(
     context: context,
@@ -146,7 +146,7 @@ class _TextPromptState extends State<_TextPrompt> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
         FilledButton(onPressed: _submit, child: Text(widget.action)),
       ],

@@ -6,34 +6,34 @@ import 'repository.dart';
 typedef _Seed = (String label, String symbol, int? minutes);
 
 const _morning = <_Seed>[
-  ('Wake up', 'mulberry/wake_up', null),
-  ('Toilet', 'mulberry/toilet', null),
-  ('Wash hands', 'mulberry/wash_hands', null),
-  ('Get dressed', 'mulberry/get_dressed', null),
-  ('Breakfast', 'mulberry/breakfast', null),
-  ('Brush teeth', 'mulberry/brush_teeth', 2),
-  ('Shoes', 'mulberry/shoes', null),
-  ('Coat', 'mulberry/coat', null),
-  ('School bus', 'mulberry/school_bus', null),
+  ('Acordar', 'mulberry/wake_up', null),
+  ('Banheiro', 'mulberry/toilet', null),
+  ('Lavar as mãos', 'mulberry/wash_hands', null),
+  ('Vestir a roupa', 'mulberry/get_dressed', null),
+  ('Café da manhã', 'mulberry/breakfast', null),
+  ('Escovar os dentes', 'mulberry/brush_teeth', 2),
+  ('Tênis', 'mulberry/shoes', null),
+  ('Mochila', 'mulberry/school_bag', null),
+  ('Ônibus da escola', 'mulberry/school_bus', null),
 ];
 
 const _afterSchool = <_Seed>[
-  ('Snack', 'mulberry/snack', null),
-  ('Play', 'mulberry/play', 20),
-  ('Tidy up', 'mulberry/tidy_up', 5),
-  ('Dinner', 'mulberry/dinner', null),
+  ('Lanche', 'mulberry/snack', null),
+  ('Brincar', 'mulberry/play', 20),
+  ('Guardar os brinquedos', 'mulberry/tidy_up', 5),
+  ('Jantar', 'mulberry/dinner', null),
 ];
 
 const _bedtime = <_Seed>[
-  ('Bath', 'mulberry/bath', null),
-  ('Pyjamas', 'mulberry/pyjamas', null),
-  ('Brush teeth', 'mulberry/brush_teeth', 2),
-  ('Story', 'mulberry/bedtime_story', 10),
-  ('Sleep', 'mulberry/sleep', null),
+  ('Banho', 'mulberry/bath', null),
+  ('Pijama', 'mulberry/pyjamas', null),
+  ('Escovar os dentes', 'mulberry/brush_teeth', 2),
+  ('História', 'mulberry/bedtime_story', 10),
+  ('Dormir', 'mulberry/sleep', null),
 ];
 
 const _firstThen = <_Seed>[
-  ('Homework', 'mulberry/homework', 15),
+  ('Lição de casa', 'mulberry/homework', 15),
   ('Tablet', 'openmoji/tablet', null),
 ];
 
@@ -54,22 +54,22 @@ Future<String?> seedExampleBoards(
 
   // Created in reverse: new boards go to the top of the list.
   await repo.createBoard(
-    title: 'Homework, then tablet',
+    title: 'Lição de casa, depois tablet',
     kind: BoardKind.firstThen,
     steps: drafts(_firstThen),
   );
   await repo.createBoard(
-    title: 'Bedtime',
+    title: 'Hora de dormir',
     kind: BoardKind.schedule,
     steps: drafts(_bedtime),
   );
   await repo.createBoard(
-    title: 'After school',
+    title: 'Depois da escola',
     kind: BoardKind.schedule,
     steps: drafts(_afterSchool),
   );
   final morning = await repo.createBoard(
-    title: 'Morning',
+    title: 'Manhã',
     kind: BoardKind.schedule,
     steps: drafts(_morning),
   );

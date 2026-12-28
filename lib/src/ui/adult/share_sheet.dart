@@ -39,15 +39,15 @@ class _ShareSheet extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text(
-                'Share “${board.title}”',
+                'Compartilhar “${board.title}”',
                 style: theme.textTheme.titleLarge,
               ),
             ),
             ListTile(
               leading: const Icon(Icons.qr_code_2_rounded),
-              title: const Text('Show a QR code'),
+              title: const Text('Mostrar um código QR'),
               subtitle: const Text(
-                'Scan it with the other device. Photos are not included.',
+                'Escaneie com o outro aparelho. As fotos não vão junto.',
               ),
               onTap: () {
                 Navigator.pop(context);
@@ -56,9 +56,9 @@ class _ShareSheet extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.send_rounded),
-              title: const Text('Send as a file'),
+              title: const Text('Enviar como arquivo'),
               subtitle: const Text(
-                'Email, messages, Drive… Includes your photos.',
+                'E-mail, mensagens, Drive… Inclui suas fotos.',
               ),
               onTap: () async {
                 Navigator.pop(context);
@@ -67,9 +67,9 @@ class _ShareSheet extends ConsumerWidget {
             ),
             ListTile(
               leading: const Icon(Icons.save_alt_rounded),
-              title: const Text('Save file to this device'),
+              title: const Text('Salvar arquivo neste aparelho'),
               subtitle: const Text(
-                'A .daysteps file you can open on another device.',
+                'Um arquivo .daysteps para abrir em outro aparelho.',
               ),
               onTap: () async {
                 Navigator.pop(context);
@@ -108,12 +108,12 @@ Future<void> shareBoardsAsFile(
           XFile.fromData(bytes, mimeType: BoardCodec.mimeType, name: fileName),
         ],
         fileNameOverrides: [fileName],
-        subject: 'Daysteps: $name',
+        subject: 'Agora e Depois: $name',
         downloadFallbackEnabled: true,
       ),
     );
   } catch (e) {
-    if (context.mounted) showMessage(context, 'Could not share the file.');
+    if (context.mounted) showMessage(context, 'Não foi possível compartilhar o arquivo.');
   }
 }
 
@@ -131,13 +131,13 @@ Future<void> saveBoardsToFile(
       fileName: BoardCodec.fileNameFor(name),
       bytes: bytes,
       mimeType: BoardCodec.mimeType,
-      dialogTitle: 'Save board',
+      dialogTitle: 'Salvar quadro',
     );
     if (uri != null && context.mounted && !kIsWeb) {
-      showMessage(context, 'Saved.');
+      showMessage(context, 'Salvo.');
     }
   } catch (e) {
-    if (context.mounted) showMessage(context, 'Could not save the file.');
+    if (context.mounted) showMessage(context, 'Não foi possível salvar o arquivo.');
   }
 }
 
@@ -157,7 +157,7 @@ Future<void> showQrDialog(BuildContext context, Board board) {
           width: 320,
           child: tooLong
               ? const Text(
-                  'This board is too long for a QR code. Send it as a file instead.',
+                  'Este quadro é grande demais para um código QR. Envie como arquivo.',
                 )
               : Column(
                   mainAxisSize: MainAxisSize.min,
@@ -165,8 +165,8 @@ Future<void> showQrDialog(BuildContext context, Board board) {
                     QrCodeView(data: link, size: 280),
                     const SizedBox(height: 12),
                     Text(
-                      'In Daysteps on the other device, tap Import → Scan a QR code. '
-                      'Or scan with any camera to open it in the web app.',
+                      'No Agora e Depois do outro aparelho, toque em Importar → Escanear código QR. '
+                      'Ou escaneie com qualquer câmera para abrir no aplicativo da internet.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium,
                     ),
@@ -174,7 +174,7 @@ Future<void> showQrDialog(BuildContext context, Board board) {
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
-                          'Photos are not in QR codes: those cards will show their words. Send a file to include photos.',
+                          'As fotos não cabem no código QR: esses cartões vão mostrar só as palavras. Envie como arquivo para incluir as fotos.',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.error,
@@ -189,14 +189,14 @@ Future<void> showQrDialog(BuildContext context, Board board) {
             TextButton.icon(
               onPressed: () async {
                 await Clipboard.setData(ClipboardData(text: link));
-                if (context.mounted) showMessage(context, 'Link copied.');
+                if (context.mounted) showMessage(context, 'Link copiado.');
               },
               icon: const Icon(Icons.link_rounded),
-              label: const Text('Copy link'),
+              label: const Text('Copiar link'),
             ),
           FilledButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+            child: const Text('Pronto'),
           ),
         ],
       );

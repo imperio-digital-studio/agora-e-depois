@@ -32,10 +32,11 @@ class Speaker {
       await tts.awaitSpeakCompletion(false);
       await tts.setVolume(1.0);
       await tts.setPitch(1.0);
+      await tts.setLanguage('pt-BR');
       _ready = true;
       await _applyRate();
     } catch (e) {
-      debugPrint('Text-to-speech unavailable: $e');
+      debugPrint('Voz indisponível: $e');
     }
   }
 
@@ -58,7 +59,7 @@ class Speaker {
       await _tts!.stop();
       await _tts!.speak(t);
     } catch (e) {
-      debugPrint('Text-to-speech failed: $e');
+      debugPrint('Falha na voz: $e');
     }
   }
 

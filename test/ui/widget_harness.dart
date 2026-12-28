@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:daysteps/src/data/repository.dart';
-import 'package:daysteps/src/state/providers.dart';
-import 'package:daysteps/src/symbols/symbol_catalog.dart';
-import 'package:daysteps/src/ui/theme.dart';
+import 'package:agora_e_depois/src/data/repository.dart';
+import 'package:agora_e_depois/src/state/providers.dart';
+import 'package:agora_e_depois/src/symbols/symbol_catalog.dart';
+import 'package:agora_e_depois/src/ui/theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

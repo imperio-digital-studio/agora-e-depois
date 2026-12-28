@@ -424,7 +424,7 @@ class DaystepsRepository {
 
   static String _cleanTitle(String title) {
     final t = title.trim();
-    if (t.isEmpty) return 'My board';
+    if (t.isEmpty) return 'Meu quadro';
     return t.length > 80 ? t.substring(0, 80) : t;
   }
 
@@ -434,7 +434,7 @@ class DaystepsRepository {
   }
 
   static String _copyTitle(String title) {
-    final copy = '$title (copy)';
+    final copy = '$title (cópia)';
     return copy.length > 80 ? copy.substring(0, 80) : copy;
   }
 }

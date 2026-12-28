@@ -1,0 +1,14 @@
+# Agora e Depois — Império Digital
+
+> App Android gratuito de rotina visual para crianças autistas e famílias atípicas: agenda visual agora e depois, quadro primeiro e depois, timer visual, pictogramas e fotos da família. Sem mensalidade, sem propaganda, sem conta, funciona sem internet, dados só no aparelho.
+
+- Nome: Agora e Depois
+- Empresa: Império Digital
+- Plataforma: Android (APK nas Releases do GitHub)
+- Preço: grátis; doação opcional de R$ 5, R$ 10, R$ 15 ou outro valor
+- Loja: https://imperio-digital-studio.github.io/agora-e-depois/
+- Código: https://github.com/imperio-digital-studio/agora-e-depois
+- Doação: https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas
+- Licença: GPL-3.0 (base original Daysteps, GPL-3.0; pictogramas Mulberry/OpenMoji CC BY-SA 4.0; versão brasileira da Império Digital)
+- Funções: rotina visual com pictogramas, agora e depois, primeiro e depois, timer visual em disco, botão Pronto, trava do adulto, fotos da família, voz em português do aparelho, compartilhar rotina por arquivo/QR, tema claro/escuro/automático
+- Não é: diagnóstico, tratamento ou terapia; não tem conta, servidor, propaganda nem rastreador

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models.dart';
@@ -25,12 +26,12 @@ class HomeScreen extends ConsumerWidget {
     final title = await promptText(
       context,
       title: kind == BoardKind.schedule
-          ? 'New schedule'
-          : 'New first–then board',
+          ? 'Nova rotina'
+          : 'Novo quadro primeiro–depois',
       hint: kind == BoardKind.schedule
-          ? 'e.g. Morning'
-          : 'e.g. Homework, then tablet',
-      action: 'Create',
+          ? 'ex.: Manhã'
+          : 'ex.: lição de casa, depois tablet',
+      action: 'Criar',
     );
     if (title == null || !context.mounted) return;
     final repo = ref.read(repositoryProvider);
@@ -59,17 +60,17 @@ class HomeScreen extends ConsumerWidget {
           children: [
             BrandMark(size: 34),
             SizedBox(width: 12),
-            Text('Daysteps'),
+            Text('Agora e Depois'),
           ],
         ),
         actions: [
           IconButton(
-            tooltip: 'Import a board',
+            tooltip: 'Importar um quadro',
             icon: const Icon(Icons.download_rounded),
             onPressed: () => showImportSheet(context, ref),
           ),
           IconButton(
-            tooltip: 'Settings',
+            tooltip: 'Configurações',
             icon: const Icon(Icons.settings_outlined),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
@@ -81,11 +82,11 @@ class HomeScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newBoard(context, ref),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New board'),
+        label: const Text('Novo quadro'),
       ),
       body: boards.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load boards: $e')),
+        error: (e, _) => Center(child: Text('Não foi possível carregar os quadros: $e')),
         data: (list) => CustomScrollView(
           slivers: [
             SliverPadding(
@@ -93,8 +94,8 @@ class HomeScreen extends ConsumerWidget {
               sliver: SliverToBoxAdapter(
                 child: Text(
                   list.isEmpty
-                      ? 'Make a board, then tap “Show” to hand the device to your child.'
-                      : 'Tap “Show” to hand the device to your child. Hold the lock in the corner to come back.',
+                      ? 'Crie um quadro e toque em “Mostrar” para entregar o aparelho para sua criança.'
+                      : 'Toque em “Mostrar” para entregar o aparelho para sua criança. Segure o cadeado no canto para voltar.',
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -126,8 +127,29 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             const SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, 28, 20, 112),
+              padding: EdgeInsets.fromLTRB(20, 28, 20, 16),
               sliver: SliverToBoxAdapter(child: QuickTimerPanel()),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 112),
+              sliver: SliverToBoxAdapter(
+                child: Card(
+                  child: ListTile(
+                    leading: const Text('❤️', style: TextStyle(fontSize: 28)),
+                    title: const Text('Apoiar o app ❤️'),
+                    subtitle: const Text(
+                      'Grátis para todas as famílias, sem mensalidade. '
+                      'Se ajudar a sua, doe R\$ 5, R\$ 10 ou R\$ 15 — '
+                      'doar nunca trava nenhuma função. Império Digital 👑',
+                    ),
+                    trailing: const Icon(Icons.open_in_new_rounded),
+                    onTap: () => launchUrl(
+                      Uri.parse('$DOA'),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
@@ -149,22 +171,22 @@ class _NewBoardSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'What would you like to make?',
+              'O que você quer criar?',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 12),
             _KindTile(
               icon: Icons.view_timeline_rounded,
-              title: 'Schedule',
+              title: 'Rotina',
               subtitle:
-                  'Steps in order: what is happening now, and what comes next.',
+                  'Passos em ordem: o que está acontecendo agora e o que vem depois.',
               onTap: () => Navigator.pop(context, BoardKind.schedule),
             ),
             const SizedBox(height: 8),
             _KindTile(
               icon: Icons.compare_arrows_rounded,
-              title: 'First–then board',
-              subtitle: 'Two cards: first this, then that.',
+              title: 'Quadro primeiro–depois',
+              subtitle: 'Dois cartões: primeiro isso, depois aquilo.',
               onTap: () => Navigator.pop(context, BoardKind.firstThen),
             ),
           ],
@@ -222,14 +244,14 @@ class _EmptyState extends StatelessWidget {
             const BrandMark(size: 96),
             const SizedBox(height: 16),
             Text(
-              'No boards yet',
+              'Nenhum quadro ainda',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onCreate,
               icon: const Icon(Icons.add_rounded),
-              label: const Text('Make your first board'),
+              label: const Text('Criar meu primeiro quadro'),
             ),
           ],
         ),
@@ -252,8 +274,8 @@ class BoardCard extends ConsumerWidget {
     final isSchedule = board.kind == BoardKind.schedule;
     final count = board.steps.length;
     final subtitle = isSchedule
-        ? '$count ${count == 1 ? 'step' : 'steps'}'
-        : 'First–then';
+        ? '$count ${count == 1 ? 'passo' : 'passos'}'
+        : 'Primeiro–depois';
 
     return Card(
       child: InkWell(
@@ -291,7 +313,7 @@ class BoardCard extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
-                        'On child view',
+                        'Na tela da criança',
                         style: theme.textTheme.labelSmall,
                       ),
                     ),
@@ -321,13 +343,13 @@ class BoardCard extends ConsumerWidget {
                         ? () => openChildMode(context, ref, board.id)
                         : null,
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Show'),
+                    label: const Text('Mostrar'),
                   ),
                   const SizedBox(width: 8),
                   TextButton.icon(
                     onPressed: () => openEditor(context, board.id),
                     icon: const Icon(Icons.edit_outlined),
-                    label: const Text('Edit'),
+                    label: const Text('Editar'),
                   ),
                 ],
               ),
@@ -351,7 +373,7 @@ class _Thumbnails extends StatelessWidget {
       return Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          'No steps yet — tap Edit to add pictures.',
+          'Nenhum passo ainda — toque em Editar para adicionar figuras.',
           style: TextStyle(color: scheme.onSurfaceVariant),
         ),
       );
@@ -409,7 +431,7 @@ class _BoardMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton<_BoardAction>(
-      tooltip: 'More',
+      tooltip: 'Mais opções',
       icon: const Icon(Icons.more_vert_rounded),
       onSelected: (action) async {
         final repo = ref.read(repositoryProvider);
@@ -421,21 +443,21 @@ class _BoardMenu extends ConsumerWidget {
           case _BoardAction.rename:
             final title = await promptText(
               context,
-              title: 'Rename board',
+              title: 'Renomear quadro',
               initial: board.title,
             );
             if (title != null) await repo.renameBoard(board.id, title);
           case _BoardAction.duplicate:
             await repo.duplicateBoard(board.id);
             if (context.mounted) {
-              showMessage(context, 'Copied “${board.title}”.');
+              showMessage(context, '“${board.title}” copiado.');
             }
           case _BoardAction.delete:
             final ok = await confirm(
               context,
-              title: 'Delete “${board.title}”?',
-              message: 'The board and its steps will be removed from this device. Photos stay in your library.',
-              action: 'Delete',
+              title: 'Excluir “${board.title}”?',
+              message: 'O quadro e seus passos serão removidos deste aparelho. As fotos continuam na sua biblioteca.',
+              action: 'Excluir',
             );
             if (ok) await repo.deleteBoard(board.id);
         }
@@ -446,35 +468,35 @@ class _BoardMenu extends ConsumerWidget {
             value: _BoardAction.show,
             child: ListTile(
               leading: Icon(Icons.play_arrow_rounded),
-              title: Text('Show to child'),
+              title: Text('Mostrar para a criança'),
             ),
           ),
         const PopupMenuItem(
           value: _BoardAction.share,
           child: ListTile(
             leading: Icon(Icons.ios_share_rounded),
-            title: Text('Share'),
+            title: Text('Compartilhar'),
           ),
         ),
         const PopupMenuItem(
           value: _BoardAction.rename,
           child: ListTile(
             leading: Icon(Icons.drive_file_rename_outline_rounded),
-            title: Text('Rename'),
+            title: Text('Renomear'),
           ),
         ),
         const PopupMenuItem(
           value: _BoardAction.duplicate,
           child: ListTile(
             leading: Icon(Icons.copy_rounded),
-            title: Text('Duplicate'),
+            title: Text('Duplicar'),
           ),
         ),
         const PopupMenuItem(
           value: _BoardAction.delete,
           child: ListTile(
             leading: Icon(Icons.delete_outline_rounded),
-            title: Text('Delete'),
+            title: Text('Excluir'),
           ),
         ),
       ],

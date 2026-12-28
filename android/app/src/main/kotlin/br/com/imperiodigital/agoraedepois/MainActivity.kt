@@ -1,4 +1,4 @@
-package io.github.lobojoel2003.daysteps
+package br.com.imperiodigital.agoraedepois
 
 import io.flutter.embedding.android.FlutterActivity
 

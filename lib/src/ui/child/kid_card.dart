@@ -237,7 +237,7 @@ class _DoneButtonState extends State<DoneButton>
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Done',
+      label: 'Pronto',
       child: AnimatedBuilder(
         animation: _pulse,
         builder: (context, child) => Transform.scale(

@@ -47,11 +47,11 @@ class _FirstThenPlayerState extends ConsumerState<FirstThenPlayer> {
     if (first == null || then == null) return;
     switch (_done) {
       case 0:
-        _say('First ${first.label}, then ${then.label}');
+        _say('Primeiro ${first.label}, depois ${then.label}');
       case 1:
         _say(then.label);
       default:
-        _say('All done!');
+        _say('Tudo pronto!');
     }
   }
 
@@ -139,7 +139,7 @@ class _FirstThenPlayerState extends ConsumerState<FirstThenPlayer> {
       actions: [
         ChildMenuAction(
           icon: Icons.replay_rounded,
-          label: 'Start again',
+          label: 'Começar de novo',
           onSelected: _restart,
         ),
       ],
@@ -159,7 +159,7 @@ class _FirstThenPlayerState extends ConsumerState<FirstThenPlayer> {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.only(top: 14),
-                          child: card(first, 0, 'First'),
+                          child: card(first, 0, 'Primeiro'),
                         ),
                       ),
                       Padding(
@@ -177,7 +177,7 @@ class _FirstThenPlayerState extends ConsumerState<FirstThenPlayer> {
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.only(top: 14),
-                          child: card(then, 1, 'Then'),
+                          child: card(then, 1, 'Depois'),
                         ),
                       ),
                     ],
@@ -229,7 +229,7 @@ class _Finished extends StatelessWidget {
         children: [
           Icon(Icons.star_rounded, size: 120, color: Brand.sunflower),
           Text(
-            'All done!',
+            'Tudo pronto!',
             style: TextStyle(
               fontSize: 44,
               fontWeight: FontWeight.w700,

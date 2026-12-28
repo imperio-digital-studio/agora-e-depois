@@ -1,0 +1,55 @@
+name: Compilar APK (Agora e Depois)
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Teste no emulador (Agora e Depois)"]
+    types: [completed]
+    branches: [main]
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Compilar APK release
+        run: |
+          set -o pipefail
+          flutter build apk --release -v 2>&1 | tee build.log
+      - name: Resumo do erro
+        if: failure()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 120 build.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agora-e-depois-apk-e-log
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build.log
+          if-no-files-found: ignore
+      - name: Publicar APK na Release v1.0.0
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk agora-e-depois-v1.0.0.apk
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "Agora e Depois v1.0.0" --notes "Rotina visual grátis para crianças autistas e famílias atípicas, da Império Digital. Agenda visual agora e depois, primeiro e depois, timer visual e pictogramas — sem mensalidade, sem propaganda, sem conta, funciona sem internet. Baixe o APK abaixo e instale no Android. Apoie: https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas"
+          gh release upload v1.0.0 agora-e-depois-v1.0.0.apk --clobber

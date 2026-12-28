@@ -1,4 +1,4 @@
-import 'package:daysteps/src/data/models.dart';
+import 'package:agora_e_depois/src/data/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

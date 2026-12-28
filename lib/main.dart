@@ -67,25 +67,25 @@ void _registerLicenses() {
   LicenseRegistry.addLicense(() async* {
     yield const LicenseEntryWithLineBreaks(
       ['Mulberry Symbols'],
-      'Mulberry Symbols by Steve Lee are licenced under the Creative Commons '
-      'Attribution-ShareAlike 4.0 License. See https://mulberrysymbols.org for details.\n\n'
-      'The copies bundled with Daysteps were optimised and renamed (modified) and '
-      'are shared under the same licence: https://creativecommons.org/licenses/by-sa/4.0/',
+      'Os Mulberry Symbols, de Steve Lee, são licenciados sob a Creative Commons '
+      'Attribution-ShareAlike 4.0. Veja https://mulberrysymbols.org para detalhes.\n\n'
+      'As cópias incluídas no Agora e Depois foram otimizadas e renomeadas (modificadas) e '
+      'são compartilhadas sob a mesma licença: https://creativecommons.org/licenses/by-sa/4.0/',
     );
     yield const LicenseEntryWithLineBreaks(
       ['OpenMoji'],
-      'All emojis designed by OpenMoji – the open-source emoji and icon project. '
-      'License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n\n'
-      'The copies bundled with Daysteps were optimised and renamed (modified) and '
-      'are shared under the same licence.',
+      'Todos os emojis foram desenhados pelo OpenMoji, o projeto de emojis e ícones de código aberto. '
+      'Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n\n'
+      'As cópias incluídas no Agora e Depois foram otimizadas e renomeadas (modificadas) e '
+      'são compartilhadas sob a mesma licença.',
     );
     yield const LicenseEntryWithLineBreaks(
-      ['ARASAAC (optional downloads)'],
-      'Pictogram author: Sergio Palao. Origin: ARASAAC (https://arasaac.org). '
-      'License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). '
-      'Owner: Government of Aragón (Spain).\n\n'
-      'ARASAAC pictograms are not bundled with Daysteps. They are downloaded only '
-      'when an adult chooses to, and may not be used commercially.',
+      ['ARASAAC (downloads opcionais)'],
+      'Autor dos pictogramas: Sergio Palao. Origem: ARASAAC (https://arasaac.org). '
+      'Licença: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). '
+      'Proprietário: Governo de Aragão (Espanha).\n\n'
+      'Os pictogramas do ARASAAC não vêm incluídos no Agora e Depois. Eles são baixados apenas '
+      'quando um adulto escolhe, e não podem ser usados comercialmente.',
     );
     final ofl = await rootBundle.loadString(
       'assets/fonts/AtkinsonHyperlegible-OFL.txt',

@@ -48,11 +48,11 @@ class PicturePickerScreen extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Choose a picture'),
+          title: const Text('Escolher uma figura'),
           bottom: const TabBar(
             tabs: [
-              Tab(icon: Icon(Icons.emoji_symbols_rounded), text: 'Symbols'),
-              Tab(icon: Icon(Icons.photo_library_outlined), text: 'My photos'),
+              Tab(icon: Icon(Icons.emoji_symbols_rounded), text: 'Símbolos'),
+              Tab(icon: Icon(Icons.photo_library_outlined), text: 'Minhas fotos'),
               Tab(icon: Icon(Icons.cloud_download_outlined), text: 'ARASAAC'),
             ],
           ),
@@ -130,11 +130,11 @@ class _SymbolBrowserState extends ConsumerState<SymbolBrowser> {
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search_rounded),
-              hintText: 'Search pictures, e.g. “teeth” or “park”',
+              hintText: 'Buscar figuras, ex.: “dentes” ou “parque”',
               suffixIcon: query.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: 'Clear',
+                      tooltip: 'Limpar',
                       icon: const Icon(Icons.close_rounded),
                       onPressed: () => setState(_search.clear),
                     ),
@@ -152,7 +152,7 @@ class _SymbolBrowserState extends ConsumerState<SymbolBrowser> {
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(
-                    label: const Text('All'),
+                    label: const Text('Todas'),
                     selected: _category == null,
                     onSelected: (_) => setState(() => _category = null),
                   ),
@@ -223,7 +223,7 @@ class _NoResults extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(32),
         child: Text(
-          'No bundled pictures for “$query”.\nTry another word, use one of your photos, or search ARASAAC.',
+          'Nenhuma figura incluída para “$query”.\nTente outra palavra, use uma das suas fotos ou busque no ARASAAC.',
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyLarge?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
@@ -334,8 +334,8 @@ class _PhotosTab extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
           sliver: SliverToBoxAdapter(
             child: Text(
-              'Photos of your own home, people and places often work best. '
-              'They stay on this device.',
+              'Fotos da sua própria casa, das pessoas e dos lugares costumam funcionar melhor. '
+              'Elas ficam neste aparelho.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -355,12 +355,12 @@ class _PhotosTab extends ConsumerWidget {
               if (canUseCamera)
                 _ActionTile(
                   icon: Icons.photo_camera_outlined,
-                  label: 'Take photo',
+                  label: 'Tirar foto',
                   onTap: () => _addPhoto(context, ref, ImageSource.camera),
                 ),
               _ActionTile(
                 icon: Icons.add_photo_alternate_outlined,
-                label: 'Choose photo',
+                label: 'Escolher foto',
                 onTap: () => _addPhoto(context, ref, ImageSource.gallery),
               ),
               for (final p in list)
@@ -388,7 +388,7 @@ class _PhotosTab extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             sliver: SliverToBoxAdapter(
               child: Text(
-                'Press and hold a photo to rename or delete it.',
+                'Pressione e segure uma foto para renomear ou excluir.',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -416,7 +416,7 @@ class _PhotosTab extends ConsumerWidget {
       if (context.mounted) {
         showMessage(
           context,
-          'Could not open the ${source == ImageSource.camera ? 'camera' : 'photos'}.',
+          'Não foi possível abrir ${source == ImageSource.camera ? 'a câmera' : 'as fotos'}.',
         );
       }
       return;
@@ -426,10 +426,10 @@ class _PhotosTab extends ConsumerWidget {
     if (!context.mounted) return;
     final name = await promptText(
       context,
-      title: 'Name this picture',
-      hint: 'e.g. Grandma’s house',
+      title: 'Nome desta figura',
+      hint: 'ex.: casa da vovó',
       initial: '',
-      action: 'Add',
+      action: 'Adicionar',
     );
     if (name == null) return;
     final repo = ref.read(repositoryProvider);
@@ -456,12 +456,12 @@ class _PhotosTab extends ConsumerWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.drive_file_rename_outline_rounded),
-              title: const Text('Rename'),
+              title: const Text('Renomear'),
               onTap: () => Navigator.pop(context, 'rename'),
             ),
             ListTile(
               leading: const Icon(Icons.delete_outline_rounded),
-              title: const Text('Delete'),
+              title: const Text('Excluir'),
               onTap: () => Navigator.pop(context, 'delete'),
             ),
           ],
@@ -473,7 +473,7 @@ class _PhotosTab extends ConsumerWidget {
       case 'rename':
         final name = await promptText(
           context,
-          title: 'Rename picture',
+          title: 'Renomear figura',
           initial: p.label,
         );
         if (name != null) await repo.renamePicture(p.id, name);
@@ -482,11 +482,11 @@ class _PhotosTab extends ConsumerWidget {
         if (!context.mounted) return;
         final ok = await confirm(
           context,
-          title: 'Delete “${p.label}”?',
+          title: 'Excluir “${p.label}”?',
           message: uses == 0
-              ? 'This photo will be removed from this device.'
-              : 'It is used on $uses ${uses == 1 ? 'card' : 'cards'}. Those cards will keep their words but lose the photo.',
-          action: 'Delete',
+              ? 'Esta foto será removida deste aparelho.'
+              : 'Ela é usada em $uses ${uses == 1 ? 'cartão' : 'cartões'}. Esses cartões vão manter as palavras, mas perder a foto.',
+          action: 'Excluir',
         );
         if (ok) await repo.deletePicture(p.id);
     }
@@ -582,7 +582,7 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
     } catch (e) {
       if (!mounted) return;
       setState(
-        () => _error = 'Could not reach ARASAAC. Check the internet connection and try again.',
+        () => _error = 'Não foi possível falar com o ARASAAC. Confira a internet e tente de novo.',
       );
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -619,7 +619,7 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
         PickedPicture(picture: StoredPicture(id), label: p.label),
       );
     } catch (e) {
-      if (mounted) showMessage(context, 'Download failed. Please try again.');
+      if (mounted) showMessage(context, 'O download falhou. Tente de novo, por favor.');
     } finally {
       if (mounted) setState(() => _downloading = null);
     }
@@ -647,17 +647,17 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Optional download',
+                      'Download opcional',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 6),
                     const Text(
-                      'ARASAAC has thousands more pictograms. They need the internet to search, '
-                      'and once downloaded they work offline. They are by Sergio Palao for the '
-                      'Government of Aragón and licensed CC BY-NC-SA 4.0: free for personal, '
-                      'school and therapy use, but not for commercial use.',
+                      'O ARASAAC tem milhares de outros pictogramas. É preciso internet para buscar, '
+                      'e depois de baixados eles funcionam sem internet. São de Sergio Palao para o '
+                      'Governo de Aragão, com licença CC BY-NC-SA 4.0: grátis para uso pessoal, '
+                      'escolar e terapêutico, mas não para uso comercial.',
                     ),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -665,7 +665,7 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
                         onPressed: () => launchUrl(
                           Uri.parse('https://arasaac.org/terms-of-use'),
                         ),
-                        child: const Text('ARASAAC terms of use'),
+                        child: const Text('Termos de uso do ARASAAC'),
                       ),
                     ),
                   ],
@@ -683,9 +683,9 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
               onSubmitted: (_) => _runSearch(),
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.travel_explore_rounded),
-                hintText: 'Search ARASAAC',
+                hintText: 'Buscar no ARASAAC',
                 suffixIcon: IconButton(
-                  tooltip: 'Search',
+                  tooltip: 'Buscar',
                   icon: const Icon(Icons.arrow_forward_rounded),
                   onPressed: _runSearch,
                 ),
@@ -714,7 +714,7 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
           const SliverPadding(
             padding: EdgeInsets.all(16),
             sliver: SliverToBoxAdapter(
-              child: Text('No ARASAAC pictograms found.'),
+              child: Text('Nenhum pictograma do ARASAAC encontrado.'),
             ),
           ),
         if (results != null && results.isNotEmpty)
@@ -750,7 +750,7 @@ class _ArasaacTabState extends ConsumerState<_ArasaacTab> {
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             sliver: SliverToBoxAdapter(
-              child: Text('Downloaded', style: theme.textTheme.titleMedium),
+              child: Text('Baixados', style: theme.textTheme.titleMedium),
             ),
           ),
           SliverPadding(

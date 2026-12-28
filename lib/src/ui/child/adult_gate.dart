@@ -47,7 +47,7 @@ class _GateButtonState extends State<GateButton>
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'For grown-ups: press and hold to unlock',
+      label: 'Para adultos: pressione e segure para desbloquear',
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: (_) => _hold.forward(from: 0),
@@ -154,13 +154,13 @@ class _AdultCheckDialogState extends State<_AdultCheckDialog> {
     final theme = Theme.of(context);
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
     return AlertDialog(
-      title: const Text('For grown-ups'),
+      title: const Text('Para adultos'),
       content: SizedBox(
         width: 300,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('What is $_a + $_b?', style: theme.textTheme.headlineSmall),
+            Text('Quanto é $_a + $_b?', style: theme.textTheme.headlineSmall),
             const SizedBox(height: 12),
             Container(
               height: 56,
@@ -176,7 +176,7 @@ class _AdultCheckDialogState extends State<_AdultCheckDialog> {
                 ),
               ),
               child: Text(
-                _answer.isEmpty ? (_wrong ? 'Try again' : '') : _answer,
+                _answer.isEmpty ? (_wrong ? 'Tente de novo' : '') : _answer,
                 style: _answer.isEmpty
                     ? theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.error,
@@ -208,7 +208,7 @@ class _AdultCheckDialogState extends State<_AdultCheckDialog> {
                       child: k == '⌫'
                           ? const Icon(
                               Icons.backspace_outlined,
-                              semanticLabel: 'Delete',
+                              semanticLabel: 'Apagar',
                             )
                           : Text(k, style: const TextStyle(fontSize: 22)),
                     ),
@@ -220,7 +220,7 @@ class _AdultCheckDialogState extends State<_AdultCheckDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
       ],
     );

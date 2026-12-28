@@ -180,7 +180,7 @@ class _VisualTimerState extends State<VisualTimer>
     final c = widget.controller;
     final remaining = c.remaining;
     return Semantics(
-      label: 'Timer',
+      label: 'Temporizador',
       value: _spoken(remaining),
       liveRegion: false,
       child: LayoutBuilder(
@@ -264,11 +264,11 @@ class _VisualTimerState extends State<VisualTimer>
 
   static String _spoken(Duration d) {
     final totalSeconds = (d.inMilliseconds / 1000).ceil();
-    if (totalSeconds <= 0) return 'Time is up';
+    if (totalSeconds <= 0) return 'O tempo acabou';
     final m = totalSeconds ~/ 60;
     final s = totalSeconds % 60;
-    if (m == 0) return '$s seconds left';
-    return s == 0 ? '$m minutes left' : '$m minutes $s seconds left';
+    if (m == 0) return '$s segundos restantes';
+    return s == 0 ? '$m minutos restantes' : '$m minutos e $s segundos restantes';
   }
 }
 

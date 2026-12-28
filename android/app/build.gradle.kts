@@ -21,7 +21,7 @@ val releaseStoreFile = signingValue("storeFile", "DAYSTEPS_KEYSTORE_PATH")
 val hasReleaseSigning = releaseStoreFile != null && file(releaseStoreFile).exists()
 
 android {
-    namespace = "io.github.lobojoel2003.daysteps"
+    namespace = "br.com.imperiodigital.agoraedepois"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -31,7 +31,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.lobojoel2003.daysteps"
+        applicationId = "br.com.imperiodigital.agoraedepois"
         // Android 7.0+: covers the inexpensive tablets families actually own.
         minSdk = maxOf(flutter.minSdkVersion, 24)
         targetSdk = flutter.targetSdkVersion

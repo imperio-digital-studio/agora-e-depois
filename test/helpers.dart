@@ -1,5 +1,5 @@
-import 'package:daysteps/src/data/database.dart';
-import 'package:daysteps/src/data/repository.dart';
+import 'package:agora_e_depois/src/data/database.dart';
+import 'package:agora_e_depois/src/data/repository.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 

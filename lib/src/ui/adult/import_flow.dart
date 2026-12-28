@@ -25,23 +25,23 @@ Future<void> showImportSheet(BuildContext context, WidgetRef ref) async {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               child: Text(
-                'Import a board',
+                'Importar um quadro',
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
             ListTile(
               leading: const Icon(Icons.qr_code_scanner_rounded),
-              title: const Text('Scan a QR code'),
+              title: const Text('Escanear código QR'),
               onTap: () => Navigator.pop(context, _ImportSource.scan),
             ),
             ListTile(
               leading: const Icon(Icons.file_open_outlined),
-              title: const Text('Open a .daysteps file'),
+              title: const Text('Abrir um arquivo .daysteps'),
               onTap: () => Navigator.pop(context, _ImportSource.file),
             ),
             ListTile(
               leading: const Icon(Icons.content_paste_rounded),
-              title: const Text('Paste a link or code'),
+              title: const Text('Colar um link ou código'),
               onTap: () => Navigator.pop(context, _ImportSource.paste),
             ),
           ],
@@ -66,9 +66,9 @@ Future<void> showImportSheet(BuildContext context, WidgetRef ref) async {
     case _ImportSource.paste:
       final text = await promptText(
         context,
-        title: 'Paste a link or code',
+        title: 'Colar um link ou código',
         hint: '${BoardCodec.webAppUrl}#import=DS1.…',
-        action: 'Import',
+        action: 'Importar',
       );
       if (text != null && context.mounted) {
         await importFromText(context, ref, text);
@@ -82,7 +82,7 @@ Future<void> _importFile(BuildContext context, WidgetRef ref) async {
   try {
     final file = await FilePicker.pickFile(
       type: FileType.any,
-      dialogTitle: 'Open a Daysteps file',
+      dialogTitle: 'Abrir arquivo do Agora e Depois',
     );
     if (file == null) return;
     final bytes = await file.readAsBytes();
@@ -91,7 +91,7 @@ Future<void> _importFile(BuildContext context, WidgetRef ref) async {
   } on BoardFormatException catch (e) {
     if (context.mounted) showMessage(context, e.message);
   } catch (e) {
-    if (context.mounted) showMessage(context, 'Could not open that file.');
+    if (context.mounted) showMessage(context, 'Não foi possível abrir esse arquivo.');
   }
 }
 
@@ -122,8 +122,8 @@ Future<void> _confirmAndImport(
       return AlertDialog(
         title: Text(
           package.boards.length == 1
-              ? 'Add this board?'
-              : 'Add ${package.boards.length} boards?',
+              ? 'Adicionar este quadro?'
+              : 'Adicionar ${package.boards.length} quadros?',
         ),
         content: SizedBox(
           width: 360,
@@ -142,18 +142,18 @@ Future<void> _confirmAndImport(
                   title: Text(b.title),
                   subtitle: Text(
                     b.kind == BoardKind.schedule
-                        ? '${b.steps.length} steps'
-                        : 'First–then',
+                        ? '${b.steps.length} passos'
+                        : 'Primeiro–depois',
                   ),
                 ),
               if (package.boards.length > 6)
-                Text('…and ${package.boards.length - 6} more'),
+                Text('…e mais ${package.boards.length - 6}'),
               if (missing > 0)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    '$missing ${missing == 1 ? 'card uses a photo' : 'cards use photos'} that '
-                    'did not come along; ${missing == 1 ? 'it' : 'they'} will show words instead.',
+                    '$missing ${missing == 1 ? 'cartão usa uma foto que não veio junto; ele vai mostrar' : 'cartões usam fotos que não vieram junto; eles vão mostrar'} '
+                    'só as palavras.',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
@@ -163,11 +163,11 @@ Future<void> _confirmAndImport(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Add'),
+            child: const Text('Adicionar'),
           ),
         ],
       );
@@ -181,15 +181,15 @@ Future<void> _confirmAndImport(
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('Added “${package.boards.first.title}”.'),
+          content: Text('“${package.boards.first.title}” adicionado.'),
           action: SnackBarAction(
-            label: 'Open',
+            label: 'Abrir',
             onPressed: () => openEditor(context, ids.first),
           ),
         ),
       );
   } else {
-    showMessage(context, 'Added ${ids.length} boards.');
+    showMessage(context, '${ids.length} quadros adicionados.');
   }
 }
 
@@ -224,7 +224,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
         Navigator.pop(context, value);
         return;
       }
-      setState(() => _hint = 'That QR code is not a Daysteps board.');
+      setState(() => _hint = 'Esse código QR não é um quadro do Agora e Depois.');
     }
   }
 
@@ -233,7 +233,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('Scan a QR code'),
+        title: const Text('Escanear código QR'),
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
       ),
@@ -248,8 +248,8 @@ class _QrScanScreenState extends State<QrScanScreen> {
                 padding: EdgeInsets.all(32),
                 child: Text(
                   kIsWeb
-                      ? 'The camera is not available. Allow camera access in the browser, or paste the link instead.'
-                      : 'The camera is not available. Allow camera access for Daysteps in Settings, or paste the link instead.',
+                      ? 'A câmera não está disponível. Permita o acesso à câmera no navegador, ou cole o link.'
+                      : 'A câmera não está disponível. Permita o acesso à câmera para o Agora e Depois nas Configurações, ou cole o link.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
@@ -271,7 +271,7 @@ class _QrScanScreenState extends State<QrScanScreen> {
             right: 24,
             bottom: 48,
             child: Text(
-              _hint ?? 'Point the camera at the QR code on the other device.',
+              _hint ?? 'Aponte a câmera para o código QR no outro aparelho.',
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white, fontSize: 18),
             ),

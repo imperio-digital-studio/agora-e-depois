@@ -48,7 +48,7 @@ class _StepTimerState extends ConsumerState<StepTimer> {
   void _finished() {
     unawaited(HapticFeedback.heavyImpact());
     unawaited(SystemSound.play(SystemSoundType.alert));
-    unawaited(ref.read(speakerProvider).say('Time is up'));
+    unawaited(ref.read(speakerProvider).say('O tempo acabou'));
     widget.onFinished?.call();
   }
 
@@ -62,8 +62,8 @@ class _StepTimerState extends ConsumerState<StepTimer> {
         return Semantics(
           button: true,
           label: waiting
-              ? 'Start timer'
-              : (_controller.isRunning ? 'Pause timer' : 'Timer'),
+              ? 'Iniciar temporizador'
+              : (_controller.isRunning ? 'Pausar temporizador' : 'Temporizador'),
           child: GestureDetector(
             onTap: _controller.isFinished
                 ? () => ref.read(speakerProvider).say(widget.step.label)

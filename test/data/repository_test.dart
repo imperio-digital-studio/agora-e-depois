@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:daysteps/src/data/models.dart';
-import 'package:daysteps/src/data/repository.dart';
-import 'package:daysteps/src/data/seed.dart';
+import 'package:agora_e_depois/src/data/models.dart';
+import 'package:agora_e_depois/src/data/repository.dart';
+import 'package:agora_e_depois/src/data/seed.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
@@ -37,7 +37,7 @@ void main() {
 
   test('empty titles get a friendly default', () async {
     final id = await repo.createBoard(title: '   ', kind: BoardKind.schedule);
-    expect((await repo.getBoard(id))!.title, 'My board');
+    expect((await repo.getBoard(id))!.title, 'Meu quadro');
   });
 
   test('new boards appear first', () async {
@@ -90,7 +90,7 @@ void main() {
       ],
     );
     final copy = await repo.duplicateBoard(id);
-    expect((await repo.getBoard(copy!))!.title, 'Bedtime (copy)');
+    expect((await repo.getBoard(copy!))!.title, 'Bedtime (cópia)');
     expect(labels(await repo.getBoard(copy)), ['Bath', 'Sleep']);
 
     await repo.setProgress(id, 1);
@@ -156,14 +156,14 @@ void main() {
     final first = await seedExampleBoards(repo, symbolExists: (_) => true);
     final boards = await repo.getBoards();
     expect(boards.first.id, first);
-    expect(boards.first.title, 'Morning');
+    expect(boards.first.title, 'Manhã');
     expect(
       boards.map((b) => b.title),
       containsAll([
-        'Morning',
-        'After school',
-        'Bedtime',
-        'Homework, then tablet',
+        'Manhã',
+        'Depois da escola',
+        'Hora de dormir',
+        'Lição de casa, depois tablet',
       ]),
     );
     expect(boards.every((b) => b.isPlayable), isTrue);

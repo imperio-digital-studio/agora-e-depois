@@ -38,8 +38,8 @@ class _ChildModeScreenState extends ConsumerState<ChildModeScreen> {
             padding: const EdgeInsets.all(32),
             child: Text(
               b == null
-                  ? 'This board is no longer here.'
-                  : 'This board has no pictures yet.',
+                  ? 'Este quadro não está mais aqui.'
+                  : 'Este quadro ainda não tem figuras.',
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 28, color: KidColors.text),
             ),

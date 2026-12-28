@@ -108,7 +108,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Timer length'),
+          title: const Text('Duração do temporizador'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -128,11 +128,11 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, minutes.round()),
-              child: const Text('Set'),
+              child: const Text('Definir'),
             ),
           ],
         ),
@@ -145,7 +145,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
     final label = _label.text.trim();
     if (label.isEmpty && _picture == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add a picture or some words.')),
+        const SnackBar(content: Text('Adicione uma figura ou algumas palavras.')),
       );
       return;
     }
@@ -172,7 +172,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
             Center(
               child: Semantics(
                 button: true,
-                label: 'Change picture',
+                label: 'Trocar a figura',
                 child: InkWell(
                   borderRadius: BorderRadius.circular(28),
                   onTap: _choosePicture,
@@ -199,7 +199,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'Choose a picture',
+                                'Escolher uma figura',
                                 style: TextStyle(
                                   color: theme.colorScheme.primary,
                                   fontWeight: FontWeight.w700,
@@ -221,7 +221,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
                 child: TextButton.icon(
                   onPressed: _choosePicture,
                   icon: const Icon(Icons.swap_horiz_rounded),
-                  label: const Text('Change picture'),
+                  label: const Text('Trocar a figura'),
                 ),
               ),
             const SizedBox(height: 12),
@@ -230,10 +230,10 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
               maxLength: 80,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                labelText: 'Words on the card',
-                hintText: 'e.g. Brush teeth',
+                labelText: 'Palavras no cartão',
+                hintText: 'ex.: escovar os dentes',
                 suffixIcon: IconButton(
-                  tooltip: 'Hear it',
+                  tooltip: 'Ouvir',
                   icon: const Icon(Icons.volume_up_rounded),
                   onPressed: () =>
                       ref.read(speakerProvider).preview(_label.text),
@@ -242,7 +242,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
               onSubmitted: (_) => _save(),
             ),
             const SizedBox(height: 8),
-            Text('Visual timer', style: theme.textTheme.titleSmall),
+            Text('Temporizador visual', style: theme.textTheme.titleSmall),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -250,7 +250,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
               children: [
                 for (final m in _timerChoices)
                   ChoiceChip(
-                    label: Text(m == null ? 'No timer' : '$m min'),
+                    label: Text(m == null ? 'Sem temporizador' : '$m min'),
                     selected: m == null
                         ? _duration == null
                         : _duration == Duration(minutes: m),
@@ -262,7 +262,7 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
                   label: Text(
                     !isPreset && _duration != null
                         ? formatDuration(_duration!)
-                        : 'Other…',
+                        : 'Outro…',
                   ),
                   selected: !isPreset && _duration != null,
                   onSelected: (_) => _customDuration(),
@@ -280,15 +280,15 @@ class _StepEditorState extends ConsumerState<_StepEditor> {
                     onPressed: () =>
                         Navigator.pop(context, const StepDeleted()),
                     icon: const Icon(Icons.delete_outline_rounded),
-                    label: const Text('Delete'),
+                    label: const Text('Excluir'),
                   ),
                 const Spacer(),
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
+                  child: const Text('Cancelar'),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(onPressed: _save, child: const Text('Save')),
+                FilledButton(onPressed: _save, child: const Text('Salvar')),
               ],
             ),
           ],

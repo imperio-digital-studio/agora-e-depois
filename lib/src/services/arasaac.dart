@@ -34,8 +34,8 @@ class ArasaacClient {
   static const licenseUrl =
       'https://creativecommons.org/licenses/by-nc-sa/4.0/';
   static const attribution =
-      'Pictogram author: Sergio Palao. Origin: ARASAAC (https://arasaac.org). '
-      'License: CC BY-NC-SA 4.0. Owner: Government of Aragón (Spain).';
+      'Autor dos pictogramas: Sergio Palao. Origem: ARASAAC (https://arasaac.org). '
+      'Licença: CC BY-NC-SA 4.0. Proprietário: Governo de Aragão (Espanha).';
 
   static Uri imageUrl(int id, {int size = 500}) =>
       Uri.parse('$staticBase/$id/${id}_$size.png');
@@ -44,7 +44,7 @@ class ArasaacClient {
   /// such as `en`, `es` or `fr`.
   Future<List<ArasaacPictogram>> search(
     String query, {
-    String locale = 'en',
+    String locale = 'br',
   }) async {
     final q = query.trim();
     if (q.isEmpty) return const [];
@@ -56,7 +56,7 @@ class ArasaacClient {
         .timeout(const Duration(seconds: 20));
     if (response.statusCode == 404) return const []; // no matches
     if (response.statusCode != 200) {
-      throw ArasaacException('ARASAAC search failed (${response.statusCode}).');
+      throw ArasaacException('A busca no ARASAAC falhou (${response.statusCode}).');
     }
     return parseSearch(response.body, fallbackLabel: q);
   }
@@ -71,7 +71,7 @@ class ArasaacClient {
     try {
       json = jsonDecode(body);
     } on FormatException {
-      throw const ArasaacException('ARASAAC sent an unexpected answer.');
+      throw const ArasaacException('O ARASAAC enviou uma resposta inesperada.');
     }
     if (json is! List) return const [];
     final results = <ArasaacPictogram>[];
@@ -99,7 +99,7 @@ class ArasaacClient {
         .timeout(const Duration(seconds: 30));
     if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
       throw ArasaacException(
-        'Could not download pictogram $id (${response.statusCode}).',
+        'Não foi possível baixar o pictograma $id (${response.statusCode}).',
       );
     }
     return response.bodyBytes;

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models.dart';
@@ -20,81 +21,81 @@ class SettingsScreen extends ConsumerWidget {
         repo.updateSettings(change);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: const Text('Configurações')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: ListView(
             padding: const EdgeInsets.only(bottom: 32),
             children: [
-              const _Header('Child view'),
+              const _Header('Tela da criança'),
               SwitchListTile(
                 secondary: const Icon(Icons.record_voice_over_outlined),
-                title: const Text('Say the words aloud'),
+                title: const Text('Falar as palavras em voz alta'),
                 subtitle: const Text(
-                  'Uses the device’s own voice. Tap a card to hear it.',
+                  'Usa a voz do próprio aparelho. Toque em um cartão para ouvir.',
                 ),
                 value: s.speechEnabled,
                 onChanged: (v) => update((x) => x.copyWith(speechEnabled: v)),
               ),
               ListTile(
                 leading: const Icon(Icons.speed_rounded),
-                title: const Text('Speaking speed'),
+                title: const Text('Velocidade da voz'),
                 subtitle: Slider(
                   value: s.speechRate,
                   min: 0.1,
                   max: 1.0,
                   divisions: 18,
                   label: s.speechRate < 0.4
-                      ? 'Slow'
-                      : (s.speechRate > 0.6 ? 'Fast' : 'Normal'),
+                      ? 'Lenta'
+                      : (s.speechRate > 0.6 ? 'Rápida' : 'Normal'),
                   onChanged: s.speechEnabled
                       ? (v) => update((x) => x.copyWith(speechRate: v))
                       : null,
                 ),
                 trailing: IconButton(
-                  tooltip: 'Test the voice',
+                  tooltip: 'Testar a voz',
                   icon: const Icon(Icons.play_circle_outline_rounded),
                   onPressed: () => ref
                       .read(speakerProvider)
-                      .preview('First brush teeth, then story time.'),
+                      .preview('Primeiro escovar os dentes, depois a história.'),
                 ),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.text_fields_rounded),
-                title: const Text('Show words under pictures'),
+                title: const Text('Mostrar as palavras embaixo das figuras'),
                 value: s.showLabels,
                 onChanged: (v) => update((x) => x.copyWith(showLabels: v)),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.motion_photos_off_outlined),
-                title: const Text('Calm motion'),
+                title: const Text('Movimento calmo'),
                 subtitle: const Text(
-                  'Gentle fades instead of bouncy celebrations.',
+                  'Transições suaves em vez de comemorações agitadas.',
                 ),
                 value: s.calmMotion,
                 onChanged: (v) => update((x) => x.copyWith(calmMotion: v)),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.wb_twilight_rounded),
-                title: const Text('Start again each morning'),
+                title: const Text('Recomeçar toda manhã'),
                 subtitle: const Text(
-                  'Boards go back to the first step on a new day.',
+                  'Os quadros voltam ao primeiro passo em um novo dia.',
                 ),
                 value: s.resetDaily,
                 onChanged: (v) => update((x) => x.copyWith(resetDaily: v)),
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.child_care_rounded),
-                title: const Text('Open straight to the child view'),
+                title: const Text('Abrir direto na tela da criança'),
                 subtitle: const Text(
-                  'For a device that belongs to your child: it opens on the last board you showed. '
-                  'Hold the lock in the corner to get back here.',
+                  'Para um aparelho que é da sua criança: abre no último quadro que você mostrou. '
+                  'Segure o cadeado no canto para voltar para cá.',
                 ),
                 value: s.openInChildMode,
                 onChanged: (v) => update((x) => x.copyWith(openInChildMode: v)),
               ),
-              const _Header('Visual timer'),
+              const _Header('Temporizador visual'),
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -128,7 +129,7 @@ class SettingsScreen extends ConsumerWidget {
                       Semantics(
                         button: true,
                         selected: s.timerColor == c,
-                        label: 'Timer colour',
+                        label: 'Cor do temporizador',
                         child: InkWell(
                           customBorder: const CircleBorder(),
                           onTap: () => update((x) => x.copyWith(timerColor: c)),
@@ -159,19 +160,19 @@ class SettingsScreen extends ConsumerWidget {
               ),
               SwitchListTile(
                 secondary: const Icon(Icons.pin_outlined),
-                title: const Text('Show minutes left as numbers'),
+                title: const Text('Mostrar os minutos restantes em números'),
                 subtitle: const Text(
-                  'Off by default — the shrinking disc is easier to read.',
+                  'Desligado por padrão — o disco que encolhe é mais fácil de ler.',
                 ),
                 value: s.showTimeLeft,
                 onChanged: (v) => update((x) => x.copyWith(showTimeLeft: v)),
               ),
-              const _Header('Your boards'),
+              const _Header('Seus quadros'),
               ListTile(
                 leading: const Icon(Icons.backup_outlined),
-                title: const Text('Back up all boards'),
+                title: const Text('Fazer backup de todos os quadros'),
                 subtitle: const Text(
-                  'Saves one .daysteps file with every board and photo.',
+                  'Salva um arquivo .daysteps com todos os quadros e fotos.',
                 ),
                 onTap: () async {
                   final boards = await repo.getBoards();
@@ -180,22 +181,36 @@ class SettingsScreen extends ConsumerWidget {
                     context,
                     ref,
                     [for (final b in boards) b.id],
-                    'daysteps-backup-${DateTime.now().toIso8601String().substring(0, 10)}',
+                    'agora-e-depois-backup-${DateTime.now().toIso8601String().substring(0, 10)}',
                   );
                 },
               ),
               ListTile(
                 leading: const Icon(Icons.download_rounded),
-                title: const Text('Import or restore'),
-                subtitle: const Text('From a file, QR code or link.'),
+                title: const Text('Importar ou restaurar'),
+                subtitle: const Text('De um arquivo, código QR ou link.'),
                 onTap: () => showImportSheet(context, ref),
               ),
-              const _Header('About'),
+              const _Header('Apoiar'),
+              ListTile(
+                leading: const Text('❤️', style: TextStyle(fontSize: 24)),
+                title: const Text('Apoiar o app ❤️'),
+                subtitle: const Text(
+                  'Doe R\$ 5, R\$ 10 ou R\$ 15 para manter o app grátis '
+                  'para todas as famílias. Império Digital 👑',
+                ),
+                trailing: const Icon(Icons.open_in_new_rounded),
+                onTap: () => launchUrl(
+                  Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              const _Header('Sobre'),
               ListTile(
                 leading: const Icon(Icons.info_outline_rounded),
-                title: const Text('About Daysteps'),
+                title: const Text('Sobre o Agora e Depois'),
                 subtitle: const Text(
-                  'Version, privacy, picture credits and licences',
+                  'Versão, privacidade, créditos das figuras e licenças',
                 ),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
@@ -271,7 +286,7 @@ class _TimerStyleOption extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  style == TimerStyle.pie ? 'Sweeping disc' : 'Shrinking disc',
+                  style == TimerStyle.pie ? 'Disco que gira' : 'Disco que encolhe',
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ],

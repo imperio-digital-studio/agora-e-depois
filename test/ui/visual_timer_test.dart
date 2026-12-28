@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:daysteps/src/data/models.dart';
-import 'package:daysteps/src/ui/widgets/visual_timer.dart';
+import 'package:agora_e_depois/src/data/models.dart';
+import 'package:agora_e_depois/src/ui/widgets/visual_timer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

@@ -96,7 +96,7 @@ abstract final class BoardCodec {
 
   /// Public web app; QR codes are links to it so any phone camera can open
   /// them, and the Android app recognises the same link.
-  static const webAppUrl = 'https://lobojoel2003.github.io/Daysteps/';
+  static const webAppUrl = 'https://imperio-digital-studio.github.io/agora-e-depois/';
 
   /// Byte-mode QR codes hold at most 2,953 bytes (error correction level L).
   /// We stay well below that so codes remain easy to scan.
@@ -136,29 +136,29 @@ abstract final class BoardCodec {
 
   static SharedPackage decodeFile(Uint8List bytes) {
     if (bytes.length > _maxFileBytes) {
-      throw const BoardFormatException('This file is too large.');
+      throw const BoardFormatException('Este arquivo é grande demais.');
     }
     final Object? json;
     try {
       json = jsonDecode(utf8.decode(bytes));
     } on FormatException {
-      throw const BoardFormatException('This is not a Daysteps file.');
+      throw const BoardFormatException('Isso não é um arquivo do Agora e Depois.');
     }
     if (json is! Map<String, dynamic> || json['format'] != formatId) {
-      throw const BoardFormatException('This is not a Daysteps file.');
+      throw const BoardFormatException('Isso não é um arquivo do Agora e Depois.');
     }
     final version = json['version'];
     if (version is! int || version > formatVersion) {
       throw const BoardFormatException(
-        'This file was made by a newer version of Daysteps. Please update the app.',
+        'Este arquivo foi feito por uma versão mais nova do Agora e Depois. Atualize o aplicativo, por favor.',
       );
     }
     final boardsJson = json['boards'];
     if (boardsJson is! List || boardsJson.isEmpty) {
-      throw const BoardFormatException('This file has no boards in it.');
+      throw const BoardFormatException('Este arquivo não tem nenhum quadro.');
     }
     if (boardsJson.length > _maxBoards) {
-      throw const BoardFormatException('This file has too many boards.');
+      throw const BoardFormatException('Este arquivo tem quadros demais.');
     }
     final boards = [for (final b in boardsJson) _boardFromJson(b)];
 
@@ -200,7 +200,7 @@ abstract final class BoardCodec {
         .toLowerCase()
         .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
         .replaceAll(RegExp(r'^-+|-+$'), '');
-    return '${slug.isEmpty ? 'board' : slug}.$fileExtension';
+    return '${slug.isEmpty ? 'quadro' : slug}.$fileExtension';
   }
 
   // ---------------------------------------------------------------------------
@@ -243,7 +243,7 @@ abstract final class BoardCodec {
   static SharedBoard decodeQr(String text) {
     final payload = _extractPayload(text);
     if (payload == null) {
-      throw const BoardFormatException('This is not a Daysteps code.');
+      throw const BoardFormatException('Isso não é um código do Agora e Depois.');
     }
     final Object? json;
     try {
@@ -256,16 +256,16 @@ abstract final class BoardCodec {
         maxOutputSize: limit + 1,
       );
       if (inflated.length > limit) {
-        throw const BoardFormatException('This code is too large.');
+        throw const BoardFormatException('Este código é grande demais.');
       }
       json = jsonDecode(utf8.decode(inflated));
     } on BoardFormatException {
       rethrow;
     } catch (_) {
-      throw const BoardFormatException('This code could not be read.');
+      throw const BoardFormatException('Não foi possível ler este código.');
     }
     if (json is! Map<String, dynamic>) {
-      throw const BoardFormatException('This code could not be read.');
+      throw const BoardFormatException('Não foi possível ler este código.');
     }
     final kindIndex = json['k'];
     final kind =
@@ -293,7 +293,7 @@ abstract final class BoardCodec {
       }
     }
     return SharedBoard(
-      title: _string(json['t'], fallback: 'Shared board'),
+      title: _string(json['t'], fallback: 'Quadro compartilhado'),
       kind: kind,
       steps: steps,
     );
@@ -329,7 +329,7 @@ abstract final class BoardCodec {
 
   static SharedBoard _boardFromJson(Object? json) {
     if (json is! Map<String, dynamic>) {
-      throw const BoardFormatException('A board in this file is damaged.');
+      throw const BoardFormatException('Um quadro deste arquivo está danificado.');
     }
     final kind =
         BoardKind.values.asNameMap()[json['kind']] ?? BoardKind.schedule;
@@ -351,7 +351,7 @@ abstract final class BoardCodec {
       }
     }
     return SharedBoard(
-      title: _string(json['title'], fallback: 'Shared board'),
+      title: _string(json['title'], fallback: 'Quadro compartilhado'),
       kind: kind,
       steps: steps,
     );

@@ -94,7 +94,7 @@ class _ChildShellState extends State<ChildShell> {
                 ),
               ListTile(
                 leading: const Icon(Icons.logout_rounded),
-                title: const Text('Leave child view'),
+                title: const Text('Sair da tela da criança'),
                 onTap: () => Navigator.of(context).pop(() {
                   if (navigator.canPop()) {
                     navigator.pop();

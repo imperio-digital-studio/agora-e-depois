@@ -18,7 +18,7 @@ class QrCodeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'QR code',
+      label: 'Código QR',
       image: true,
       child: SizedBox.square(
         dimension: size,

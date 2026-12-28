@@ -29,7 +29,7 @@ class BoardEditorScreen extends ConsumerWidget {
         body: Center(
           child: async.isLoading
               ? const CircularProgressIndicator()
-              : const Text('This board was deleted.'),
+              : const Text('Este quadro foi excluído.'),
         ),
       );
     }
@@ -44,7 +44,7 @@ class BoardEditorScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Semantics(
           button: true,
-          label: 'Rename board',
+          label: 'Renomear quadro',
           child: InkWell(
             borderRadius: BorderRadius.circular(12),
             onTap: () => _rename(context, ref, board),
@@ -65,25 +65,25 @@ class BoardEditorScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Share',
+            tooltip: 'Compartilhar',
             icon: const Icon(Icons.ios_share_rounded),
             onPressed: () => showShareSheet(context, ref, board),
           ),
           PopupMenuButton<String>(
-            tooltip: 'More',
+            tooltip: 'Mais opções',
             onSelected: (value) async {
               final repo = ref.read(repositoryProvider);
               if (value == 'duplicate') {
                 final id = await repo.duplicateBoard(board.id);
                 if (id != null && context.mounted) {
-                  showMessage(context, 'Copied “${board.title}”.');
+                  showMessage(context, '“${board.title}” copiado.');
                 }
               } else if (value == 'delete') {
                 final ok = await confirm(
                   context,
-                  title: 'Delete “${board.title}”?',
-                  message: 'The board and its steps will be removed from this device.',
-                  action: 'Delete',
+                  title: 'Excluir “${board.title}”?',
+                  message: 'O quadro e seus passos serão removidos deste aparelho.',
+                  action: 'Excluir',
                 );
                 if (ok && context.mounted) {
                   Navigator.pop(context);
@@ -96,14 +96,14 @@ class BoardEditorScreen extends ConsumerWidget {
                 value: 'duplicate',
                 child: ListTile(
                   leading: Icon(Icons.copy_rounded),
-                  title: Text('Duplicate'),
+                  title: Text('Duplicar'),
                 ),
               ),
               PopupMenuItem(
                 value: 'delete',
                 child: ListTile(
                   leading: Icon(Icons.delete_outline_rounded),
-                  title: Text('Delete'),
+                  title: Text('Excluir'),
                 ),
               ),
             ],
@@ -116,7 +116,7 @@ class BoardEditorScreen extends ConsumerWidget {
               heroTag: 'show',
               onPressed: () => openChildMode(context, ref, board.id),
               icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('Show to child'),
+              label: const Text('Mostrar para a criança'),
             )
           : null,
       body: wide
@@ -133,7 +133,7 @@ class BoardEditorScreen extends ConsumerWidget {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                         child: Text(
-                          'Drag a picture onto the board',
+                          'Arraste uma figura para o quadro',
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
@@ -164,7 +164,7 @@ class BoardEditorScreen extends ConsumerWidget {
   Future<void> _rename(BuildContext context, WidgetRef ref, Board board) async {
     final title = await promptText(
       context,
-      title: 'Rename board',
+      title: 'Renomear quadro',
       initial: board.title,
     );
     if (title != null) {
@@ -225,7 +225,7 @@ class _ScheduleEditorState extends ConsumerState<_ScheduleEditor> {
   Future<void> _add({int? index}) async {
     final edit = await showStepEditor(
       context,
-      title: 'New step',
+      title: 'Novo passo',
       canDelete: false,
     );
     if (edit is! StepSaved) return;
@@ -245,7 +245,7 @@ class _ScheduleEditorState extends ConsumerState<_ScheduleEditor> {
   Future<void> _edit(BoardStep step) async {
     final edit = await showStepEditor(
       context,
-      title: 'Edit step',
+      title: 'Editar passo',
       label: step.label,
       picture: step.picture,
       duration: step.duration,
@@ -279,10 +279,10 @@ class _ScheduleEditorState extends ConsumerState<_ScheduleEditor> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            'Deleted “${step.label.isEmpty ? 'step' : step.label}”.',
+            '“${step.label.isEmpty ? 'passo' : step.label}” excluído.',
           ),
           action: SnackBarAction(
-            label: 'Undo',
+            label: 'Desfazer',
             onPressed: () => repo.addStep(
               widget.board.id,
               StepDraft(
@@ -346,8 +346,8 @@ class _ScheduleEditorState extends ConsumerState<_ScheduleEditor> {
             padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
             child: Text(
               _steps.isEmpty
-                  ? 'Add the steps of the routine in order. Each step is a picture with a few words.'
-                  : 'Tap a step to change it. Drag the handle to change the order.',
+                  ? 'Adicione os passos da rotina em ordem. Cada passo é uma figura com poucas palavras.'
+                  : 'Toque em um passo para mudar. Arraste pela alça para mudar a ordem.',
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -360,7 +360,7 @@ class _ScheduleEditorState extends ConsumerState<_ScheduleEditor> {
               child: FilledButton.tonalIcon(
                 onPressed: _add,
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Add step'),
+                label: const Text('Adicionar passo'),
               ),
             ),
           ),
@@ -439,7 +439,7 @@ class _StepTile extends StatelessWidget {
                     padding: EdgeInsets.all(12),
                     child: Icon(
                       Icons.drag_indicator_rounded,
-                      semanticLabel: 'Drag to reorder',
+                      semanticLabel: 'Arraste para mudar a ordem',
                     ),
                   ),
                 ),
@@ -477,7 +477,7 @@ class _StepTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        step.label.isEmpty ? '(no words)' : step.label,
+                        step.label.isEmpty ? '(sem palavras)' : step.label,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -508,7 +508,7 @@ class _StepTile extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Delete step',
+                  tooltip: 'Excluir passo',
                   icon: const Icon(Icons.delete_outline_rounded),
                   onPressed: onDelete,
                 ),
@@ -585,7 +585,7 @@ class _FirstThenEditorState extends ConsumerState<_FirstThenEditor> {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
       children: [
         Text(
-          'Pick what happens first (often the harder thing) and what comes after it (something your child enjoys).',
+          'Escolha o que acontece primeiro (geralmente a parte mais difícil) e o que vem depois (algo que sua criança gosta).',
           style: theme.textTheme.bodyLarge?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -597,14 +597,14 @@ class _FirstThenEditorState extends ConsumerState<_FirstThenEditor> {
             final first = _Slot(
               boardId: widget.board.id,
               step: steps[0],
-              title: 'First',
-              onTap: () => _edit(steps[0], 'First'),
+              title: 'Primeiro',
+              onTap: () => _edit(steps[0], 'Primeiro'),
             );
             final then = _Slot(
               boardId: widget.board.id,
               step: steps[1],
-              title: 'Then',
-              onTap: () => _edit(steps[1], 'Then'),
+              title: 'Depois',
+              onTap: () => _edit(steps[1], 'Depois'),
             );
             final arrow = Icon(
               wide ? Icons.arrow_forward_rounded : Icons.arrow_downward_rounded,
@@ -688,7 +688,7 @@ class _Slot extends ConsumerWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Choose a picture',
+                              'Escolher uma figura',
                               style: TextStyle(
                                 color: theme.colorScheme.primary,
                                 fontWeight: FontWeight.w700,
@@ -710,7 +710,7 @@ class _Slot extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
                     child: Text(
-                      'Timer: ${formatDuration(duration)}',
+                      'Temporizador: ${formatDuration(duration)}',
                       style: TextStyle(color: theme.colorScheme.secondary),
                     ),
                   ),

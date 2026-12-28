@@ -1,5 +1,5 @@
-import 'package:daysteps/src/data/models.dart';
-import 'package:daysteps/src/ui/child/child_mode_screen.dart';
+import 'package:agora_e_depois/src/data/models.dart';
+import 'package:agora_e_depois/src/ui/child/child_mode_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,13 +37,13 @@ void main() {
     );
 
     // Now and next, nothing else to tap but the cards and the Done button.
-    expect(find.text('Now'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
+    expect(find.text('Agora'), findsOneWidget);
+    expect(find.text('Depois'), findsOneWidget);
     expect(find.text('Wake up'), findsOneWidget);
     expect(find.text('Breakfast'), findsOneWidget);
     expect(find.byType(AppBar), findsNothing);
 
-    await tester.tap(find.bySemanticsLabel('Done'));
+    await tester.tap(find.bySemanticsLabel('Pronto'));
     await settle(tester);
     expect(find.text('Wake up'), findsNothing);
     expect(find.text('Breakfast'), findsOneWidget);
@@ -55,14 +55,14 @@ void main() {
       1,
     );
 
-    await tester.tap(find.bySemanticsLabel('Done'));
+    await tester.tap(find.bySemanticsLabel('Pronto'));
     await settle(tester);
     // On the last step the "Next" slot shows the finish.
-    expect(find.text('All done'), findsOneWidget);
+    expect(find.text('Tudo pronto'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Done'));
+    await tester.tap(find.bySemanticsLabel('Pronto'));
     await settle(tester);
-    expect(find.text('All done!'), findsOneWidget);
+    expect(find.text('Tudo pronto!'), findsOneWidget);
     expect(
       await tester.runAsync(
         () => repo.watchProgress(boardId, resetDaily: true).first,
@@ -110,20 +110,20 @@ void main() {
         );
       },
     );
-    expect(find.text('First'), findsOneWidget);
-    expect(find.text('Then'), findsOneWidget);
+    expect(find.text('Primeiro'), findsOneWidget);
+    expect(find.text('Depois'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('Done'));
+    await tester.tap(find.bySemanticsLabel('Pronto'));
     await settle(tester);
     expect(
-      find.bySemanticsLabel('Done'),
+      find.bySemanticsLabel('Pronto'),
       findsOneWidget,
       reason: 'now on the "then" card',
     );
 
-    await tester.tap(find.bySemanticsLabel('Done'));
+    await tester.tap(find.bySemanticsLabel('Pronto'));
     await settle(tester);
-    expect(find.text('All done!'), findsOneWidget);
+    expect(find.text('Tudo pronto!'), findsOneWidget);
   });
 
   testWidgets('steps with a timer show a visual timer to start', (
@@ -142,10 +142,10 @@ void main() {
         );
       },
     );
-    expect(find.bySemanticsLabel(RegExp('Start timer')), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel(RegExp('Start timer')));
+    expect(find.bySemanticsLabel(RegExp('Iniciar temporizador')), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('Iniciar temporizador')));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.bySemanticsLabel(RegExp('Pause timer')), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('Pausar temporizador')), findsOneWidget);
   });
 
   testWidgets('leaving the child view needs a grown-up', (tester) async {
@@ -160,12 +160,12 @@ void main() {
         );
       },
     );
-    final lock = find.bySemanticsLabel(RegExp('For grown-ups'));
+    final lock = find.bySemanticsLabel(RegExp('Para adultos'));
 
     // A quick tap does nothing.
     await tester.tap(lock);
     await settle(tester);
-    expect(find.text('For grown-ups'), findsNothing);
+    expect(find.text('Para adultos'), findsNothing);
 
     // Holding for two seconds asks a sum.
     final gesture = await tester.startGesture(tester.getCenter(lock));
@@ -174,13 +174,13 @@ void main() {
     }
     await gesture.up();
     await settle(tester);
-    expect(find.text('For grown-ups'), findsOneWidget);
-    expect(find.textContaining('What is'), findsOneWidget);
+    expect(find.text('Para adultos'), findsOneWidget);
+    expect(find.textContaining('Quanto é'), findsOneWidget);
 
     // A wrong answer keeps the child view locked.
     await tester.tap(find.text('1'));
     await tester.tap(find.text('1'));
     await settle(tester);
-    expect(find.text('Leave child view'), findsNothing);
+    expect(find.text('Sair da tela da criança'), findsNothing);
   });
 }

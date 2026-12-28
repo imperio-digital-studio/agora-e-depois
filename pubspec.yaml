@@ -1,24 +1,26 @@
-name: daysteps
+name: agora_e_depois
 description: >-
-  Offline picture schedules, first-then boards and visual timers for autistic
-  children. An adult edits the schedule; the child's device just shows it.
+  Rotina visual gratuita para crianças autistas e famílias atípicas: agenda
+  visual agora e depois, primeiro e depois e timer visual, sem internet.
 publish_to: 'none'
-homepage: https://github.com/lobojoel2003/Daysteps
-repository: https://github.com/lobojoel2003/Daysteps
-issue_tracker: https://github.com/lobojoel2003/Daysteps/issues
+homepage: https://imperio-digital-studio.github.io/agora-e-depois/
+repository: https://github.com/imperio-digital-studio/agora-e-depois
+issue_tracker: https://github.com/imperio-digital-studio/agora-e-depois/issues
 
 # Versioning: MAJOR.MINOR.PATCH+BUILD
 # - The version name (before "+") follows Semantic Versioning and must match
 #   the release tag (v1.2.3 -> 1.2.3).
 # - The build number (after "+") is the Android versionCode. It must increase
 #   with every release. Use `tool/bump_version.sh` to change both.
-version: 1.0.1+2
+version: 1.0.0+1
 environment:
   sdk: ^3.14.0
   flutter: '>=3.50.0'
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   material_ui: ^1.11.0
 
@@ -65,6 +67,7 @@ flutter:
     - assets/symbols/mulberry/
     - assets/symbols/openmoji/
     - assets/branding/logo.svg
+  - assets/icon-1024.png
     - assets/fonts/AtkinsonHyperlegible-OFL.txt
 
   fonts:
@@ -77,10 +80,10 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: false
-  image_path: assets/branding/icon-1024.png
+  image_path: assets/icon-1024.png
   min_sdk_android: 24
-  adaptive_icon_background: '#1D6F7A'
-  adaptive_icon_foreground: assets/branding/icon-foreground-1024.png
+  adaptive_icon_background: '#06B6D4'
+  adaptive_icon_foreground: assets/icon-foreground-432.png
   adaptive_icon_monochrome: assets/branding/icon-monochrome-1024.png
   # Web icons are rendered by tool/branding/render_icons.mjs (maskable too).
   web:

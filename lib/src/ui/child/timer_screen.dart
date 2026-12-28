@@ -53,7 +53,7 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
   void _finished() {
     unawaited(HapticFeedback.heavyImpact());
     unawaited(SystemSound.play(SystemSoundType.alert));
-    unawaited(ref.read(speakerProvider).say('All done!'));
+    unawaited(ref.read(speakerProvider).say('Tudo pronto!'));
   }
 
   @override
@@ -64,14 +64,14 @@ class _TimerScreenState extends ConsumerState<TimerScreen> {
       actions: [
         ChildMenuAction(
           icon: Icons.replay_rounded,
-          label: 'Start the timer again',
+          label: 'Recomeçar o temporizador',
           onSelected: () => _controller
             ..reset()
             ..start(),
         ),
         ChildMenuAction(
           icon: Icons.pause_rounded,
-          label: 'Pause or continue',
+          label: 'Pausar ou continuar',
           onSelected: _controller.toggle,
         ),
       ],

@@ -77,7 +77,7 @@ class _SchedulePlayerState extends ConsumerState<SchedulePlayer> {
     });
     unawaited(ref.read(repositoryProvider).setProgress(widget.board.id, _done));
     final now = _current;
-    _say(now == null ? 'All done!' : now.label);
+    _say(now == null ? 'Tudo pronto!' : now.label);
   }
 
   Future<void> _restart() async {
@@ -111,12 +111,12 @@ class _SchedulePlayerState extends ConsumerState<SchedulePlayer> {
         if (_done > 0)
           ChildMenuAction(
             icon: Icons.undo_rounded,
-            label: 'Go back one step',
+            label: 'Voltar um passo',
             onSelected: _stepBack,
           ),
         ChildMenuAction(
           icon: Icons.replay_rounded,
-          label: 'Start again',
+          label: 'Começar de novo',
           onSelected: _restart,
         ),
       ],
@@ -216,7 +216,7 @@ class _NowAndNext extends StatelessWidget {
         final now = KidCard(
           step: current,
           role: KidCardRole.now,
-          tag: 'Now',
+          tag: 'Agora',
           showLabel: showLabels,
           onTap: () => onSpeak(current.label),
           pictureOverride: duration == null
@@ -238,7 +238,7 @@ class _NowAndNext extends StatelessWidget {
             : KidCard(
                 step: next!,
                 role: KidCardRole.next,
-                tag: 'Next',
+                tag: 'Depois',
                 showLabel: showLabels,
                 onTap: () => onSpeak(next!.label),
               );
@@ -298,7 +298,7 @@ class _FinishCard extends StatelessWidget {
                     size: c.biggest.shortestSide * 0.5,
                   ),
                   Text(
-                    'All done',
+                    'Tudo pronto',
                     style: TextStyle(
                       fontSize: (c.biggest.shortestSide * 0.1).clamp(18, 36),
                       fontWeight: FontWeight.w700,
@@ -310,7 +310,7 @@ class _FinishCard extends StatelessWidget {
             ),
           ),
         ),
-        const Positioned(left: 20, top: -14, child: KidTag(text: 'Next')),
+        const Positioned(left: 20, top: -14, child: KidTag(text: 'Depois')),
       ],
     );
   }
@@ -377,7 +377,7 @@ class _AllDoneState extends State<_AllDone>
                     ),
                   ),
                   Text(
-                    'All done!',
+                    'Tudo pronto!',
                     style: TextStyle(
                       fontSize: (size * 0.12).clamp(32, 72),
                       fontWeight: FontWeight.w700,
@@ -465,9 +465,9 @@ class _ProgressRailState extends State<_ProgressRail> {
           return Semantics(
             label:
                 '${step.label}${isDone
-                    ? ', done'
+                    ? ', pronto'
                     : isNow
-                    ? ', now'
+                    ? ', agora'
                     : ''}',
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
