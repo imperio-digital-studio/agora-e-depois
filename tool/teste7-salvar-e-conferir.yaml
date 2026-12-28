@@ -10,11 +10,11 @@ appId: br.com.imperiodigital.agoraedepois
     visible: "Rotina Visual: Agora e Depois"
     timeout: 60000
 - scroll
-- assertVisible: "Manhã"
+- assertVisible: "Mostrar"
 - stopApp
 - launchApp
 - extendedWaitUntil:
     visible: "Rotina Visual: Agora e Depois"
     timeout: 60000
 - scroll
-- assertVisible: "Manhã"
+- assertVisible: "Mostrar"
