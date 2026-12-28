@@ -22,7 +22,7 @@ class DaystepsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Agora e Depois',
+      title: 'Rotina Visual: Agora e Depois',
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: const [
