@@ -7,7 +7,8 @@ appId: br.com.imperiodigital.agoraedepois
 - extendedWaitUntil:
     visible: "Rotina Visual: Agora e Depois"
     timeout: 60000
-- tapOn: "Novo quadro"
+- tapOn:
+    point: "85%,92%"
 - extendedWaitUntil:
     visible: "O que você quer criar.*"
     timeout: 30000
