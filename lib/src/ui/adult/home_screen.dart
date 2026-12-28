@@ -7,6 +7,7 @@ import '../../state/providers.dart';
 import '../theme.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/picture_view.dart';
+import '../widgets/qr_code_view.dart';
 import 'import_flow.dart';
 import 'navigation.dart';
 import 'quick_timer_sheet.dart';
@@ -60,7 +61,13 @@ class HomeScreen extends ConsumerWidget {
           children: [
             BrandMark(size: 34),
             SizedBox(width: 12),
-            Text('Agora e Depois'),
+            Flexible(
+              child: Text(
+                'Rotina Visual: Agora e Depois',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
         actions: [
@@ -106,18 +113,61 @@ class HomeScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
               sliver: SliverToBoxAdapter(
                 child: Card(
-                  child: ListTile(
-                    leading: const Text('❤️', style: TextStyle(fontSize: 28)),
-                    title: const Text('Apoiar o app ❤️'),
-                    subtitle: const Text(
-                      'Grátis para todas as famílias, sem mensalidade. '
-                      'Se ajudar a sua, doe R\$ 5, R\$ 10 ou R\$ 15 — '
-                      'doar nunca trava nenhuma função. Império Digital 👑',
-                    ),
-                    trailing: const Icon(Icons.open_in_new_rounded),
-                    onTap: () => launchUrl(
-                      Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
-                      mode: LaunchMode.externalApplication,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Apoiar o app ❤️',
+                                style: TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'Grátis para todas as famílias, sem '
+                                'mensalidade. Se ajudar a sua, doe '
+                                'R\$ 5, R\$ 10, R\$ 15 ou outro valor na '
+                                'campanha única da Império Digital 👑 — '
+                                'doar nunca trava nenhuma função.',
+                              ),
+                              const SizedBox(height: 12),
+                              FilledButton.icon(
+                                onPressed: () => launchUrl(
+                                  Uri.parse(
+                                    'https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos',
+                                  ),
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                                icon: const Icon(Icons.favorite_rounded),
+                                label: const Text('Apoiar com doação'),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Column(
+                          children: [
+                            QrCodeView(
+                              data:
+                                  'https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos',
+                              size: 112,
+                            ),
+                            const SizedBox(height: 6),
+                            const Text(
+                              'Aponte a câmera\npara doar',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
