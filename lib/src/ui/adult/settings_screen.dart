@@ -196,19 +196,20 @@ class SettingsScreen extends ConsumerWidget {
                 leading: const Text('❤️', style: TextStyle(fontSize: 24)),
                 title: const Text('Apoiar o app ❤️'),
                 subtitle: const Text(
-                  'Doe R\$ 5, R\$ 10 ou R\$ 15 para manter o app grátis '
+                  'Doe R\$ 5, R\$ 10, R\$ 15 ou outro valor na campanha única '
+                  'da Império Digital para manter os apps grátis '
                   'para todas as famílias. Império Digital 👑',
                 ),
                 trailing: const Icon(Icons.open_in_new_rounded),
                 onTap: () => launchUrl(
-                  Uri.parse('https://www.doativa.com/ajude-a-manter-o-agora-e-depois-gratis-para-familias-atipicas'),
+                  Uri.parse('https://www.doativa.com/ajude-a-manter-o-orcamento-rapido-gratis-para-autonomos'),
                   mode: LaunchMode.externalApplication,
                 ),
               ),
               const _Header('Sobre'),
               ListTile(
                 leading: const Icon(Icons.info_outline_rounded),
-                title: const Text('Sobre o Agora e Depois'),
+                title: const Text('Sobre o Rotina Visual: Agora e Depois'),
                 subtitle: const Text(
                   'Versão, privacidade, créditos das figuras e licenças',
                 ),
