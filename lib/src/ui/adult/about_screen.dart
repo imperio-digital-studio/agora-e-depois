@@ -38,7 +38,7 @@ class AboutScreen extends ConsumerWidget {
               const SizedBox(height: 12),
               Center(
                 child: Text(
-                  'Agora e Depois',
+                  'Rotina Visual: Agora e Depois',
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -47,7 +47,7 @@ class AboutScreen extends ConsumerWidget {
               Center(child: Text(version, style: theme.textTheme.bodyMedium)),
               const SizedBox(height: 16),
               Text(
-                'Quadros de rotina com figuras, quadros primeiro–depois e temporizadores visuais. Grátis e de código aberto, '
+                'Rotina visual com figuras para criança autista e famílias atípicas: quadro primeiro e depois, agenda visual e timer visual. Grátis e de código aberto, '
                 'para Android e para a internet. Feito pela Império Digital, com base no Daysteps (código aberto, GPL-3.0).',
                 style: theme.textTheme.bodyLarge,
                 textAlign: TextAlign.center,
@@ -100,7 +100,7 @@ class AboutScreen extends ConsumerWidget {
                   FilledButton.tonal(
                     onPressed: () => showLicensePage(
                       context: context,
-                      applicationName: 'Agora e Depois',
+                      applicationName: 'Rotina Visual: Agora e Depois',
                       applicationVersion: info?.version,
                       applicationIcon: const Padding(
                         padding: EdgeInsets.all(12),
