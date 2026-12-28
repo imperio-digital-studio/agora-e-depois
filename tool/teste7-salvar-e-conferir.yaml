@@ -15,8 +15,8 @@ appId: br.com.imperiodigital.agoraedepois
     element:
       text: "Teste Império"
     direction: DOWN
-  visibilityPercentage: 50
-  timeout: 30000
+    visibilityPercentage: 50
+    timeout: 30000
 - assertVisible: "Teste Império"
 - stopApp
 - launchApp
@@ -24,6 +24,6 @@ appId: br.com.imperiodigital.agoraedepois
     element:
       text: "Teste Império"
     direction: DOWN
-  visibilityPercentage: 50
-  timeout: 30000
+    visibilityPercentage: 50
+    timeout: 30000
 - assertVisible: "Teste Império"
